@@ -26,9 +26,9 @@ export type CreatePaymentInput = {
   paymentMethodId?: string;
 };
 
-/** Провайдер скрыт за интерфейсом (D-05): ЮKassa в тестовом режиме или Mock. */
+/** Провайдер скрыт за интерфейсом (D-05): ЮKassa, Stripe (D-42) или Mock. */
 export interface PaymentProvider {
-  readonly name: 'yookassa' | 'mock';
+  readonly name: 'yookassa' | 'stripe' | 'mock';
   create(input: CreatePaymentInput): Promise<ProviderPayment>;
   get(id: string): Promise<ProviderPayment>;
   /** Списать холд целиком или частично (ущерб). */

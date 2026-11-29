@@ -27,7 +27,7 @@ const envSchema = z.object({
   CLOUDINARY_CLOUD_NAME: optional,
   CLOUDINARY_API_KEY: optional,
   CLOUDINARY_API_SECRET: optional,
-  PAYMENT_PROVIDER: z.enum(['mock', 'yookassa']).default('mock'),
+  PAYMENT_PROVIDER: z.enum(['mock', 'yookassa', 'stripe']).default('mock'),
   /** Разрешить тестовую оплату mock на сервере с NODE_ENV=production (демо диплома, D-40). */
   ALLOW_MOCK_PAYMENTS: z
     .enum(['true', 'false'])
@@ -35,6 +35,7 @@ const envSchema = z.object({
     .transform((v) => v === 'true'),
   YOOKASSA_SHOP_ID: optional,
   YOOKASSA_SECRET_KEY: optional,
+  STRIPE_SECRET_KEY: optional,
 });
 
 export type Env = Omit<z.infer<typeof envSchema>, 'JWT_ACCESS_SECRET'> & {
