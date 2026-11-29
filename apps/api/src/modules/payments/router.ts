@@ -10,8 +10,9 @@ import { Payments } from './service';
 
 /** Без ключей провайдера — Mock: оплата работает офлайн (D-05). */
 function pickProvider(env: Env): PaymentProvider {
-  if (env.PAYMENT_PROVIDER === 'stripe' && env.STRIPE_SECRET_KEY)
-    return new StripeProvider(env.STRIPE_SECRET_KEY);
+  // Есть ключ Stripe — платим через Stripe, если явно не выбрана ЮKassa (D-42).
+  const stripeKey = env.STRIPE_SECRET_KEY?.trim();
+  if (stripeKey && env.PAYMENT_PROVIDER !== 'yookassa') return new StripeProvider(stripeKey);
   if (env.PAYMENT_PROVIDER === 'yookassa' && env.YOOKASSA_SHOP_ID && env.YOOKASSA_SECRET_KEY)
     return new YooKassaProvider(env.YOOKASSA_SHOP_ID, env.YOOKASSA_SECRET_KEY);
   return new MockProvider(env.WEB_URL);
