@@ -28,6 +28,11 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: optional,
   CLOUDINARY_API_SECRET: optional,
   PAYMENT_PROVIDER: z.enum(['mock', 'yookassa']).default('mock'),
+  /** Разрешить тестовую оплату mock на сервере с NODE_ENV=production (демо диплома, D-40). */
+  ALLOW_MOCK_PAYMENTS: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
   YOOKASSA_SHOP_ID: optional,
   YOOKASSA_SECRET_KEY: optional,
 });

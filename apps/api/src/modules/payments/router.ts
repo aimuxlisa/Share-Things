@@ -120,10 +120,15 @@ export function paymentsRouter({
     });
   });
 
-  /** Тестовая страница оплаты Mock-провайдера. В production и с ЮKassa не работает. */
+  /** Тестовая страница оплаты Mock-провайдера. С ЮKassa не работает; в production — только с ALLOW_MOCK_PAYMENTS=true. */
   r.post('/payments/mock/:pid/:result', auth, async (req, res) => {
     const provider = payments.provider;
-    if (!(provider instanceof MockProvider) || env.NODE_ENV === 'production') throw notFound();
+    if (
+      !(provider instanceof MockProvider) ||
+      (env.NODE_ENV === 'production' && !env.ALLOW_MOCK_PAYMENTS)
+    ) {
+      throw notFound();
+    }
     const pid = z.string().startsWith('mock_').max(64).parse(req.params.pid);
     const ok = z.enum(['succeed', 'fail']).parse(req.params.result) === 'succeed';
     const row = await prisma.payment.findUnique({

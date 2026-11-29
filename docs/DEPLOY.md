@@ -53,6 +53,7 @@
    | `JWT_ACCESS_SECRET` | случайная строка ≥ 32 символов (см. ниже) |
    | `WEB_URL` | пока `https://example.com`, после шага 3 — адрес Vercel |
    | `PAYMENT_PROVIDER` | `mock` (или `yookassa` после шага 5) |
+| `ALLOW_MOCK_PAYMENTS` | `true` — тестовая оплата на демо-сервере |
    | `GEMINI_API_KEY`, `GEMINI_MODEL` | как в локальном `.env` |
    | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | как в локальном `.env` |
    | `GOOGLE_CLIENT_ID` | как в локальном `.env` |
