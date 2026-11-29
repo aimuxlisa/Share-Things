@@ -6,16 +6,16 @@ const NBSP = new RegExp(`[${String.fromCharCode(0xa0, 0x202f)}]`, 'g');
 const plain = (s: string) => s.replace(NBSP, ' ');
 
 describe('formatMoney', () => {
-  it('целые рубли без копеек', () => {
-    expect(plain(formatMoney(150000))).toBe('1 500 ₽');
+  it('целые сумы', () => {
+    expect(plain(formatMoney(150000))).toBe('1 500 сум');
   });
 
-  it('рубли с копейками', () => {
-    expect(plain(formatMoney(12345))).toBe('123,45 ₽');
+  it('тийины округляются до сума', () => {
+    expect(plain(formatMoney(12345))).toBe('123 сум');
   });
 
   it('ноль', () => {
-    expect(plain(formatMoney(0))).toBe('0 ₽');
+    expect(plain(formatMoney(0))).toBe('0 сум');
   });
 
   it('отклоняет дробные копейки', () => {

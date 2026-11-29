@@ -102,7 +102,7 @@ export function UiShowcase() {
           <p className="max-w-2xl text-lg">
             Основной текст Inter: аренда вещей у людей рядом, залог через холд, фото-протокол.
           </p>
-          <p className="font-mono">Цифры JetBrains Mono: 1 234 567 ₽ · 12.12–14.12 · 04:59:12</p>
+          <p className="font-mono">Цифры JetBrains Mono: 1 234 567 сум · 12.12–14.12 · 04:59:12</p>
         </div>
       </Section>
 
@@ -200,7 +200,7 @@ export function UiShowcase() {
               }
               title="Фильтры"
             >
-              <Field label="Цена до, ₽">
+              <Field label="Цена до, сум">
                 <Input inputMode="numeric" defaultValue="1500" />
               </Field>
               <Checkbox label="Только с мгновенной бронью" />

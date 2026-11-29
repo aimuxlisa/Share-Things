@@ -84,7 +84,7 @@ export function FiltersPanel({
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Цена от, ₽">
+        <Field label="Цена от, сум">
           {/* key: после «Сбросить все» поле перерисуется с пустым значением. */}
           <Input
             key={`min-${filters.priceMin}`}
@@ -94,7 +94,7 @@ export function FiltersPanel({
             onBlur={(e) => onChange({ priceMin: toNum(e.target.value) })}
           />
         </Field>
-        <Field label="до, ₽">
+        <Field label="до, сум">
           <Input
             key={`max-${filters.priceMax}`}
             inputMode="numeric"

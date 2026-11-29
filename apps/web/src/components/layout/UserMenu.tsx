@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Crown,
   ShieldCheck,
   CalendarDays,
   CreditCard,
@@ -76,6 +77,11 @@ export function UserMenu() {
           <M.Item asChild className={itemClass}>
             <Link href="/owner/items">
               <Package size={17} aria-hidden /> Мои объявления
+            </Link>
+          </M.Item>
+          <M.Item asChild className={itemClass}>
+            <Link href="/premium">
+              <Crown size={17} aria-hidden /> Premium
             </Link>
           </M.Item>
           <M.Item asChild className={itemClass}>

@@ -35,7 +35,7 @@ const CATEGORY_WORDS: [RegExp, string][] = [
 const STOP = new Set(
   (
     'хочу нужен нужна нужно нужны ищу арендовать снять взять аренду напрокат на в во для до рядом ' +
-    'недорого дешево пожалуйста выходные неделю неделя день дня дней сутки руб рублей р меня мне ' +
+    'недорого дешево пожалуйста выходные неделю неделя день дня дней сутки руб рублей р сум сумов меня мне ' +
     'и с у за от по'
   ).split(' '),
 );
@@ -47,10 +47,10 @@ export function parseSearch(text: string, categories: Category[], now = new Date
   const out: SearchFilters = { explanation: '' };
   const said: string[] = [];
 
-  const price = /до\s*(\d[\d\s]*)\s*(₽|р|руб)?/.exec(t);
+  const price = /до\s*(\d[\d\s]*)\s*(₽|р|руб|сум)?/.exec(t);
   if (price) {
     out.priceMax = Number(price[1]!.replace(/\s/g, ''));
-    said.push(`до ${out.priceMax} ₽ в день`);
+    said.push(`до ${out.priceMax} сум в день`);
   }
 
   const known = new Set(categories.map((c) => c.slug));

@@ -37,7 +37,11 @@ export default async function Home() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-16 py-6 sm:py-10">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
-        <HeroBento nearbyCount={nearby?.total ?? 0} radiusKm={RADIUS_KM} savedLabel="2,4 млн ₽" />
+        <HeroBento
+          nearbyCount={nearby?.total ?? 0}
+          radiusKm={RADIUS_KM}
+          savedLabel="2,4 млрд сум"
+        />
         <CategoryMarquee categories={categories ?? []} />
       </div>
 

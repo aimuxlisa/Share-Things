@@ -22,6 +22,12 @@ export function SiteHeader() {
           >
             Каталог
           </Link>
+          <Link
+            href="/premium"
+            className="hidden rounded-full px-3 py-2 text-[15px] font-medium hover:bg-surface-2 lg:inline-block"
+          >
+            Premium
+          </Link>
           {/* На телефоне переключатель темы в футере: в шапке не хватает ширины. */}
           <div className="hidden sm:block">
             <ThemeToggle />

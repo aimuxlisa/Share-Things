@@ -19,6 +19,10 @@ import { Prisma } from '../src/generated/prisma/client';
 import { createPrisma } from '../src/lib/prisma';
 import { BADGES, CATEGORIES, REVIEW_TEXTS, TEMPLATES, USERS } from './seed-data';
 import { CITY, COUNTS, DISTRICTS, SEED } from './seed.config';
+import PHOTOS_JSON from './seed-photos.json' with { type: 'json' };
+
+/** Фото вещей из Wikimedia Commons (свободные лицензии), подобраны по названию. */
+const PHOTOS = PHOTOS_JSON as Record<string, { url: string; w: number; h: number; file: string }[]>;
 
 config({ path: new URL('../../../.env', import.meta.url), quiet: true });
 
@@ -59,8 +63,9 @@ const HOUR = 3_600_000;
 const today = new Date(new Date().setUTCHours(10, 0, 0, 0));
 const at = (days: number, hours = 0) => new Date(today.getTime() + days * DAY + hours * HOUR);
 
-/** ₽ → копейки, с округлением до 10 ₽ для «живых» цен. */
-const kop = (rub: number) => Math.round(rub / 10) * 10 * 100;
+/** Цены шаблонов заданы в ₽: переводим в сумы (≈150 сум за ₽), округляем до 1000 сум, храним в тийинах. */
+const SUM_PER_RUB = 150;
+const kop = (rub: number) => Math.round((rub * SUM_PER_RUB) / 1000) * 1000 * 100;
 const big = (n: number) => BigInt(n);
 
 // ---------- Очистка ----------
@@ -160,12 +165,24 @@ async function main() {
         createdAt: at(-Math.round(between(1, 90))),
       },
     });
+    const pics = PHOTOS[t.title] ?? [];
+    if (pics.length) {
+      await prisma.itemPhoto.createMany({
+        data: pics.map((ph, position) => ({
+          itemId: item.id,
+          url: ph.url,
+          width: ph.w,
+          height: ph.h,
+          position,
+        })),
+      });
+    }
     items.push({ ...item, tpl: t });
   }
 
   // Брони: по одной на разные активные вещи — пересечений нет по построению
   const plan: BookingStatus[] = [
-    ...Array<BookingStatus>(14).fill('completed'),
+    ...Array<BookingStatus>(50).fill('completed'),
     ...Array<BookingStatus>(5).fill('pending'),
     ...Array<BookingStatus>(3).fill('approved'),
     ...Array<BookingStatus>(3).fill('paid'),
@@ -472,7 +489,7 @@ async function main() {
   await prisma.promoCode.createMany({
     data: [
       { code: 'WELCOME10', percent: 10, maxUses: 1000 },
-      { code: 'SAVE500', amount: big(50_000), maxUses: 200 },
+      { code: 'SAVE50K', amount: big(5_000_000), maxUses: 200 },
     ],
   });
   const badges = await Promise.all(BADGES.map((b) => prisma.badge.create({ data: b })));

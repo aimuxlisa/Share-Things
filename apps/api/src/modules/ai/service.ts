@@ -137,8 +137,8 @@ export async function aiPrice(
       system: P.PRICE,
       prompt:
         `Вещь: ${input.title ?? 'не указана'}, состояние ${input.condition ?? 'не указано'}, ` +
-        `стоимость ${input.estimatedValue ? `${rub(input.estimatedValue)} ₽` : 'не указана'}.\n` +
-        `Похожие (₽/день, стоимость ₽):\n` +
+        `стоимость ${input.estimatedValue ? `${rub(input.estimatedValue)} сум` : 'не указана'}.\n` +
+        `Похожие (сум/день, стоимость сум):\n` +
         similar
           .map((i) => `${i.title}: ${rub(i.pricePerDay)}, ${rub(i.estimatedValue)}`)
           .join('\n'),
@@ -371,7 +371,7 @@ export async function aiDisputeSummary(prisma: PrismaClient, ai: Ai, disputeId: 
     {
       system: P.DISPUTE,
       prompt: [
-        `Вещь: ${b.item.title}. Залог: ${Number(b.deposit) / 100} ₽.`,
+        `Вещь: ${b.item.title}. Залог: ${Number(b.deposit) / 100} сум.`,
         `Спор открыл ${who(d.openedById)}: ${d.reason}`,
         `События:\n${timeline.join('\n')}`,
         `Протоколы:\n${b.protocols.map((p) => `${p.kind}: ${JSON.stringify(p.checklist)} ${p.note ?? ''}`).join('\n')}`,

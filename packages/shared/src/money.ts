@@ -1,18 +1,10 @@
-import { CURRENCY } from './config';
-
 /**
- * Суммы хранятся в минимальных единицах (копейки), целым числом (D-18).
- * Форматирование — только на выводе.
+ * Суммы хранятся в минимальных единицах (тийины, 1/100 сума), целым числом (D-18, D-40).
+ * Вывод — целые сумы с пробелами между разрядами: «68 000 сум».
  */
 export function formatMoney(minorUnits: number, locale = 'ru-RU'): string {
   if (!Number.isInteger(minorUnits)) {
-    throw new TypeError(`Сумма должна быть целым числом копеек, получено: ${minorUnits}`);
+    throw new TypeError(`Сумма должна быть целым числом тийинов, получено: ${minorUnits}`);
   }
-  const major = minorUnits / 100;
-  return new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency: CURRENCY,
-    minimumFractionDigits: Number.isInteger(major) ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(major);
+  return `${Math.round(minorUnits / 100).toLocaleString(locale)} сум`;
 }

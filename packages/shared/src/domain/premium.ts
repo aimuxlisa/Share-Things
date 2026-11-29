@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 /** Тарифы Premium (PRD § 6.8, D-37). Цены — демо-значения в копейках (D-18). */
 export const PREMIUM_PLANS = {
-  premium_month: { title: 'Месяц', price: 29_900, days: 30 },
-  premium_year: { title: 'Год', price: 299_000, days: 365 },
+  premium_month: { title: 'Месяц', price: 4_900_000, days: 30 },
+  premium_year: { title: 'Год', price: 49_000_000, days: 365 },
 } as const;
 
 export type PremiumPlanId = keyof typeof PREMIUM_PLANS;

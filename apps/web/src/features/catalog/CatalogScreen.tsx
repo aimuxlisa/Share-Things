@@ -257,7 +257,7 @@ export function CatalogScreen() {
               name="q"
               type="search"
               defaultValue={filters.q}
-              placeholder="Например: палатка на выходные до 1000 ₽"
+              placeholder="Например: палатка на выходные до 100 000 сум"
               className="h-12 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-[15px] placeholder:text-muted focus-visible:border-accent"
             />
           </label>
@@ -425,10 +425,10 @@ function activeChips(
   if (f.priceMin !== undefined || f.priceMax !== undefined) {
     const label =
       f.priceMin !== undefined && f.priceMax !== undefined
-        ? `${f.priceMin}–${f.priceMax} ₽`
+        ? `${f.priceMin}–${f.priceMax} сум`
         : f.priceMin !== undefined
-          ? `от ${f.priceMin} ₽`
-          : `до ${f.priceMax} ₽`;
+          ? `от ${f.priceMin} сум`
+          : `до ${f.priceMax} сум`;
     items.push([label, { priceMin: undefined, priceMax: undefined }]);
   }
   if (f.from) {

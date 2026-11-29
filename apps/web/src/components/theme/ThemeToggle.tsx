@@ -1,21 +1,20 @@
 'use client';
 
-import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react';
+import { Moon, Sun, type LucideIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useSyncExternalStore, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 
-const OPTIONS: { value: 'system' | 'light' | 'dark'; label: string; Icon: LucideIcon }[] = [
-  { value: 'system', label: 'Как в системе', Icon: Monitor },
+const OPTIONS: { value: 'light' | 'dark'; label: string; Icon: LucideIcon }[] = [
   { value: 'light', label: 'Светлая тема', Icon: Sun },
   { value: 'dark', label: 'Тёмная тема', Icon: Moon },
 ];
 
 const subscribeNoop = () => () => {};
 
-/** Переключатель темы: Система / Светлая / Тёмная (D-28). */
+/** Переключатель темы: Светлая / Тёмная (D-28; вариант «как в системе» убран по просьбе заказчика). */
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   // До гидратации тема неизвестна — не подсвечиваем ни один вариант, чтобы не было рассинхрона.
   const mounted = useSyncExternalStore(
     subscribeNoop,
@@ -24,7 +23,7 @@ export function ThemeToggle() {
   );
 
   const choose = (value: string, e: MouseEvent<HTMLButtonElement>) => {
-    if (value === theme) return;
+    if (value === resolvedTheme) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!document.startViewTransition || reduce) {
       setTheme(value);
@@ -52,7 +51,7 @@ export function ThemeToggle() {
       className="inline-flex items-center gap-1 rounded-full border border-line bg-surface p-1"
     >
       {OPTIONS.map(({ value, label, Icon }) => {
-        const active = mounted && theme === value;
+        const active = mounted && resolvedTheme === value;
         return (
           <button
             key={value}

@@ -182,7 +182,7 @@ function Stats() {
         </div>
       </section>
       <section className={`${card} p-5`}>
-        <h2 className="mb-4 font-semibold">Оборот и комиссия по дням, ₽</h2>
+        <h2 className="mb-4 font-semibold">Оборот и комиссия по дням, сум</h2>
         <div className="h-64">
           <ResponsiveContainer>
             <BarChart data={rows}>
@@ -190,7 +190,7 @@ function Stats() {
               <XAxis dataKey="label" {...axis} interval="preserveStartEnd" />
               <YAxis {...axis} width={56} />
               <Legend />
-              <Tooltip {...tip} formatter={(v) => `${Number(v).toLocaleString('ru-RU')} ₽`} />
+              <Tooltip {...tip} formatter={(v) => `${Number(v).toLocaleString('ru-RU')} сум`} />
               <Bar dataKey="turnoverRub" name="Оборот" fill="var(--accent)" radius={[4, 4, 0, 0]} />
               <Bar
                 dataKey="commissionRub"

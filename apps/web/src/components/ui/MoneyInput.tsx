@@ -11,7 +11,7 @@ type Props = Omit<ComponentProps<typeof Input>, 'value' | 'onChange' | 'type'> &
 
 const fmt = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 
-/** Ввод суммы в рублях: пробелы между разрядами, в форму уходят целые копейки. */
+/** Ввод суммы в сумах: пробелы между разрядами, в форму уходят целые копейки. */
 export function MoneyInput({ value, onChange, ...props }: Props) {
   return (
     <div className="relative">
@@ -27,7 +27,7 @@ export function MoneyInput({ value, onChange, ...props }: Props) {
         {...props}
       />
       <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-muted">
-        ₽
+        сум
       </span>
     </div>
   );

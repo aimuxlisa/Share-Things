@@ -23,7 +23,7 @@ const rub = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 function priceIcon(p: MapPoint, active: boolean) {
   return L.divIcon({
     className: 'price-pin-wrap',
-    html: `<span class="price-pin${active ? ' is-active' : ''}">${rub.format(p.pricePerDay / 100)} ₽</span>`,
+    html: `<span class="price-pin${active ? ' is-active' : ''}">${rub.format(p.pricePerDay / 100)} сум</span>`,
     iconSize: undefined,
     iconAnchor: [0, 0],
   });

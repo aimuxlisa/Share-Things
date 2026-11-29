@@ -42,13 +42,13 @@ export type Owner = {
   }[];
 };
 
-/** Подписи оси: «1,5 млн ₽», «750 тыс. ₽» вместо длинных чисел. */
+/** Подписи оси: «1,5 млн сум», «750 тыс. сум» вместо длинных чисел. */
 function axisRub(rub: number): string {
   const abs = Math.abs(rub);
-  if (abs >= 1e9) return `${(rub / 1e9).toFixed(1)} млрд ₽`;
-  if (abs >= 1e6) return `${(rub / 1e6).toFixed(1)} млн ₽`;
-  if (abs >= 1e3) return `${Math.round(rub / 1e3)} тыс. ₽`;
-  return `${Math.round(rub)} ₽`;
+  if (abs >= 1e9) return `${(rub / 1e9).toFixed(1)} млрд сум`;
+  if (abs >= 1e6) return `${(rub / 1e6).toFixed(1)} млн сум`;
+  if (abs >= 1e3) return `${Math.round(rub / 1e3)} тыс. сум`;
+  return `${Math.round(rub)} сум`;
 }
 
 /** Склонение «аренда / аренды / аренд» (1, 2–4, 5+). */
@@ -178,7 +178,7 @@ export function OwnerCabinetView({
                   tickFormatter={axisRub}
                 />
                 <Tooltip
-                  formatter={(v) => `${Number(v).toLocaleString('ru-RU')} ₽`}
+                  formatter={(v) => `${Number(v).toLocaleString('ru-RU')} сум`}
                   contentStyle={{ background: 'var(--surface)', border: '1px solid var(--line)' }}
                 />
                 <Bar dataKey="income" fill="var(--accent)" radius={[6, 6, 0, 0]} />

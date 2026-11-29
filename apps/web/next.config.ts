@@ -14,7 +14,7 @@ const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''} https://telegram.org https://accounts.google.com`,
   "style-src 'self' 'unsafe-inline' https://accounts.google.com",
-  "img-src 'self' data: blob: https://res.cloudinary.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://t.me https://*.telegram.org https://*.googleusercontent.com",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://t.me https://*.telegram.org https://*.googleusercontent.com",
   "font-src 'self' data:",
   `connect-src 'self' https://api.cloudinary.com https://accounts.google.com${dev ? ' ws: wss:' : ''}`,
   'frame-src https://oauth.telegram.org https://accounts.google.com',

@@ -22,7 +22,7 @@ export const DEMO: ShowcaseData = {
   rating: 4.9,
   reviews: 37,
   trust: 86,
-  kpi: { income: '18 400 ₽', incomeDelta: 12.5, load: '64%', deals: '23' },
+  kpi: { income: '18 400 сум', incomeDelta: 12.5, load: '64%', deals: '23' },
   price: { perDay: 60000, rent: 180000, discount: 0, commission: 18000, deposit: 500000 },
   period: '3 дня',
   counterpart: 'Анна, ★ 4,9',
@@ -39,7 +39,7 @@ export const WORST: ShowcaseData = {
   rating: 5,
   reviews: 1_234_567,
   trust: 0,
-  kpi: { income: '1 234 567 890 ₽', incomeDelta: -100, load: '100%', deals: '99 999' },
+  kpi: { income: '1 234 567 890 сум', incomeDelta: -100, load: '100%', deals: '99 999' },
   price: {
     perDay: 99_999_900,
     rent: 2_999_997_000,

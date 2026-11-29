@@ -21,4 +21,4 @@ export const DISTRICTS: { name: string; lat: number; lng: number }[] = [
 /** Зерно генератора: одинаковые данные при каждом запуске. */
 export const SEED = 20261127;
 
-export const COUNTS = { users: 20, items: 80, bookings: 40 } as const;
+export const COUNTS = { users: 20, items: 93, bookings: 76 } as const;

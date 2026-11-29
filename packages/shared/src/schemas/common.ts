@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-/** Максимум для любой суммы: 100 млн ₽ в копейках — с запасом в пределах safe integer. */
-export const MAX_MONEY = 10_000_000_000;
+/** Максимум для любой суммы: 10 млрд сум в тийинах — в пределах safe integer. */
+export const MAX_MONEY = 1_000_000_000_000;
 
 export const idSchema = z.string().min(1).max(64);
 
