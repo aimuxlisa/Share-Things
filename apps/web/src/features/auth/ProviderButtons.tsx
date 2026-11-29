@@ -70,7 +70,8 @@ export function GoogleButton({ onCredential }: { onCredential: (credential: stri
         strategy="afterInteractive"
         onReady={() => setReady(true)}
       />
-      <div ref={ref} className="flex min-h-11 w-full justify-center" />
+      {/* color-scheme: light — иначе в тёмной теме браузер заливает фон iframe Google белым. */}
+      <div ref={ref} className="flex min-h-11 w-full justify-center [color-scheme:light]" />
     </>
   );
 }

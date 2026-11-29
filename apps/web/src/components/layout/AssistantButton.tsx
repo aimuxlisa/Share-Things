@@ -8,9 +8,13 @@ import { api, ApiError } from '@/lib/api';
 
 type Turn = { q: string; a: string; sources: string[] };
 
-const EXAMPLES = ['Как работает залог?', 'Когда видно адрес?', 'Что нельзя сдавать?'];
+const EXAMPLES = [
+  'Как работает залог?',
+  'Что взять в поход на 3 дня?',
+  'Как выбрать дрель для дома?',
+];
 
-/** TASKS 14.5: консультант по правилам и FAQ (RAG по knowledge/*.md). */
+/** ИИ-помощник на каждой странице (Gemini): любые вопросы, правила сервиса — через RAG (14.5). */
 export function AssistantButton() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
@@ -22,7 +26,14 @@ export function AssistantButton() {
     try {
       const r = await api<{ answer: string; sources: string[] }>('/ai/assistant', {
         method: 'POST',
-        body: { question: q.trim() },
+        body: {
+          question: q.trim(),
+          // Последние реплики — чтобы помощник помнил контекст разговора.
+          history: turns.slice(-5).flatMap((t) => [
+            { role: 'user', text: t.q },
+            { role: 'assistant', text: t.a.slice(0, 4000) },
+          ]),
+        },
       });
       setTurns((t) => [...t, { q: q.trim(), a: r.answer, sources: r.sources }]);
       if (input.current) input.current.value = '';
@@ -42,7 +53,7 @@ export function AssistantButton() {
   return (
     <Sheet
       title="Помощник ShareThings"
-      description="Отвечает по правилам сервиса и защите сделки"
+      description="ИИ на базе Gemini: отвечает на любые вопросы, в том числе о сервисе"
       trigger={
         <button
           type="button"
@@ -74,13 +85,13 @@ export function AssistantButton() {
             </div>
           </div>
         ))}
-        {busy && <p className="text-sm text-muted">Ищу ответ…</p>}
+        {busy && <p className="text-sm text-muted">Думаю…</p>}
       </div>
       <form onSubmit={onSubmit} className="flex gap-2">
         <input
           ref={input}
           name="question"
-          maxLength={500}
+          maxLength={2000}
           placeholder="Ваш вопрос"
           aria-label="Ваш вопрос"
           className="h-11 min-w-0 flex-1 rounded-full border border-line bg-surface px-4 text-[15px] placeholder:text-muted focus-visible:border-accent"

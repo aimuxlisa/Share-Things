@@ -234,19 +234,38 @@ export function retrieve(question: string, k = 3) {
 }
 
 const assistantOut = z.object({
-  answer: z.string().min(1).max(2000),
+  answer: z.string().min(1).max(8000),
   sources: z.array(z.string().max(120)).max(5).default([]),
 });
 
 const SUPPORT = 'Не нашёл ответа в правилах. Напишите в поддержку через настройки профиля.';
 
-export async function aiAssistant(ai: Ai, question: string, userId?: string) {
+export type ChatTurn = { role: 'user' | 'assistant'; text: string };
+
+/**
+ * Помощник на каждой странице: отвечает на любые вопросы как обычный чат Gemini.
+ * Если вопрос про сервис, в запрос добавляются найденные выдержки из правил (RAG, 14.5).
+ * Без ключа ИИ — только ответ из правил.
+ */
+export async function aiAssistant(
+  ai: Ai,
+  question: string,
+  userId?: string,
+  history: ChatTurn[] = [],
+) {
   const found = retrieve(question);
-  if (!found.length) return { answer: SUPPORT, sources: [], ai: false };
+  const rules = found.length
+    ? `Выдержки из правил ShareThings:\n${found.map((c) => `## ${c.title}\n${c.text}`).join('\n\n')}\n\n`
+    : '';
+  const dialog = history.length
+    ? `Предыдущие сообщения:\n${history
+        .map((t) => `${t.role === 'user' ? 'Пользователь' : 'Помощник'}: ${t.text}`)
+        .join('\n')}\n\n`
+    : '';
   const res = await ai.ask(
     {
       system: P.ASSISTANT,
-      prompt: found.map((c) => `## ${c.title}\n${c.text}`).join('\n\n') + `\n\nВопрос: ${question}`,
+      prompt: `${rules}${dialog}Вопрос: ${question}`,
       responseSchema: obj({ answer: S, sources: { type: 'ARRAY', items: S } }, ['answer']),
     },
     assistantOut,
@@ -254,7 +273,8 @@ export async function aiAssistant(ai: Ai, question: string, userId?: string) {
   );
   if (res) return { ...res, ai: true };
   const [top] = found;
-  return { answer: top!.text, sources: [top!.title], ai: false };
+  if (!top) return { answer: SUPPORT, sources: [], ai: false };
+  return { answer: top.text, sources: [top.title], ai: false };
 }
 
 // --- 14.6 Модерация ---

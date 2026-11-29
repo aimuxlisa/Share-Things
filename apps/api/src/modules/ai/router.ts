@@ -63,8 +63,17 @@ export function aiRouter({ prisma, env, ai }: { prisma: PrismaClient; env: Env; 
   });
 
   r.post('/assistant', maybe, async (req, res) => {
-    const { question } = parse(z.object({ question: z.string().trim().min(2).max(500) }), req.body);
-    res.json({ data: await aiAssistant(ai, question, req.user?.id) });
+    const { question, history } = parse(
+      z.object({
+        question: z.string().trim().min(1).max(2000),
+        history: z
+          .array(z.object({ role: z.enum(['user', 'assistant']), text: z.string().max(4000) }))
+          .max(10)
+          .default([]),
+      }),
+      req.body,
+    );
+    res.json({ data: await aiAssistant(ai, question, req.user?.id, history) });
   });
 
   r.post('/damage-check/:bookingId', authed, async (req, res) => {
