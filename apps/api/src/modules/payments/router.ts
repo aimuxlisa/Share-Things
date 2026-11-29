@@ -140,7 +140,8 @@ export function paymentsRouter({
     });
     const payer = row?.booking?.renterId ?? row?.subscription?.userId;
     if (!row || payer !== currentUser(req).id) throw notFound();
-    provider.complete(pid, ok);
+    const sub = !!row.subscriptionId;
+    provider.complete(pid, ok, { capture: row.kind !== 'deposit_hold', save: sub });
     await payments.sync(pid);
     res.status(204).end();
   });

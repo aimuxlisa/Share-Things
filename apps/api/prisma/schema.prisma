@@ -624,3 +624,14 @@ model AuditLog {
 
   @@index([createdAt])
 }
+
+/// Фото, загруженные без Cloudinary (D-41): хранятся в базе, отдаются через /api/v1/uploads/:id.
+model Upload {
+  id        String   @id @default(cuid())
+  ownerId   String
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@index([ownerId])
+}

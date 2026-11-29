@@ -180,7 +180,9 @@ export class MockProvider implements PaymentProvider {
   }
 
   /** Действие тестовой страницы оплаты. */
-  complete(id: string, ok: boolean) {
+  complete(id: string, ok: boolean, restore?: { capture: boolean; save: boolean }) {
+    // Платёж из памяти пропадает при перезапуске API (Render усыпляет сервис) — восстанавливаем по базе.
+    if (!this.store.has(id) && restore) this.store.set(id, { id, status: 'pending', ...restore });
     const p = this.must(id);
     if (p.status !== 'pending') return;
     p.status = !ok ? 'canceled' : p.capture ? 'succeeded' : 'waiting_for_capture';

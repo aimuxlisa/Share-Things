@@ -27,6 +27,7 @@ import { itemsRouter } from './modules/items/router';
 import { pricingRouter } from './modules/pricing/router';
 import { reportsRouter } from './modules/reports/router';
 import { searchRouter } from './modules/search/router';
+import { uploadsRouter } from './modules/uploads/router';
 import { usersRouter } from './modules/users/router';
 import { botRouter, telegramLinkRouter } from './modules/telegram/router';
 
@@ -100,6 +101,7 @@ export function createApp({ webUrl, version, checkDb, prisma, env, payments, ai 
     app.use(`${API_PREFIX}/telegram`, telegramLinkRouter({ prisma, env }));
     app.use(`${API_PREFIX}/bot`, botRouter({ prisma, env }));
     app.use(`${API_PREFIX}/ai`, aiRouter({ prisma, env, ai: brain }));
+    app.use(`${API_PREFIX}/uploads`, uploadsRouter({ prisma, env }));
     app.use(`${API_PREFIX}/favorites`, favoritesRouter({ prisma, env }));
   }
 

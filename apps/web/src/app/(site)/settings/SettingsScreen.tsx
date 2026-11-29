@@ -18,6 +18,7 @@ import { GoogleButton, TelegramButton } from '@/features/auth/ProviderButtons';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import type { Me } from '@/features/auth/types';
 import { api, ApiError } from '@/lib/api';
+import { uploadImage } from '@/lib/upload';
 
 const errorText = (e: unknown) => (e instanceof ApiError ? e.message : 'Что-то пошло не так');
 
@@ -161,15 +162,7 @@ function ProfileSection({ user }: { user: Me }) {
   );
 }
 
-type Signature = {
-  cloudName: string;
-  apiKey: string;
-  timestamp: number;
-  folder: string;
-  signature: string;
-};
-
-/** Загрузка аватара напрямую в Cloudinary по подписи от API (D-08). */
+/** Загрузка аватара: Cloudinary по подписи (D-08) или база ShareThings (D-41). */
 function AvatarUpload() {
   const { setUser } = useAuth();
   const input = useRef<HTMLInputElement>(null);
@@ -182,24 +175,9 @@ function AvatarUpload() {
     }
     setBusy(true);
     try {
-      const sig = await api<Signature>('/users/me/avatar/sign', { method: 'POST' });
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('api_key', sig.apiKey);
-      fd.append('timestamp', String(sig.timestamp));
-      fd.append('folder', sig.folder);
-      fd.append('signature', sig.signature);
-      const r = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`, {
-        method: 'POST',
-        body: fd,
-      });
-      if (!r.ok) throw new Error('upload');
-      const { secure_url } = (await r.json()) as { secure_url: string };
-      // Квадрат 256 px с фокусом на лице — сразу нужный размер для аватара.
-      const avatarUrl = secure_url.replace(
-        '/upload/',
-        '/upload/c_fill,g_face,w_256,h_256,f_auto,q_auto/',
-      );
+      const url = await uploadImage(file, '/users/me/avatar/sign', 512);
+      // Cloudinary: квадрат 256 px с фокусом на лице; фото из базы уже уменьшено.
+      const avatarUrl = url.replace('/upload/', '/upload/c_fill,g_face,w_256,h_256,f_auto,q_auto/');
       setUser(await api<Me>('/users/me', { method: 'PATCH', body: { avatarUrl } }));
       toast.success('Фото обновлено');
     } catch (err) {

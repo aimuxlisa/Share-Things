@@ -21,7 +21,8 @@ import { MAX_PHOTOS } from '@sharethings/shared';
 import { GripVertical, ImagePlus, LoaderCircle, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
-import { api, ApiError } from '@/lib/api';
+import { ApiError } from '@/lib/api';
+import { uploadImage } from '@/lib/upload';
 import { Badge } from '@/components/ui/Display';
 
 export type Photo = { url: string; publicId?: string; width?: number; height?: number };
@@ -71,7 +72,6 @@ export function PhotoUploader({
   const input = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState(0);
   const [error, setError] = useState('');
-  const [unavailable, setUnavailable] = useState(false);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -86,23 +86,16 @@ export function PhotoUploader({
     const ok = list.filter((f) => f.size <= MAX_MB * 1024 * 1024);
     if (!ok.length) return;
 
-    let sig: Signature;
-    try {
-      sig = await api<Signature>('/items/photos/sign', { method: 'POST' });
-    } catch (e) {
-      if (e instanceof ApiError && e.code === 'NOT_CONFIGURED') setUnavailable(true);
-      else setError(e instanceof ApiError ? e.message : 'Не удалось начать загрузку');
-      return;
-    }
-
     setPending(ok.length);
     const uploaded: Photo[] = [];
     // По одному: стабильный порядок и меньше нагрузка на мобильную сеть.
     for (const f of ok) {
       try {
-        uploaded.push(await uploadOne(f, sig));
-      } catch {
-        setError('Часть фото не загрузилась — попробуйте ещё раз');
+        uploaded.push({ url: await uploadImage(f, '/items/photos/sign') });
+      } catch (e) {
+        setError(
+          e instanceof ApiError ? e.message : 'Часть фото не загрузилась — попробуйте ещё раз',
+        );
       }
       setPending((n) => n - 1);
     }
@@ -115,18 +108,6 @@ export function PhotoUploader({
     const to = value.findIndex((p) => p.url === over.id);
     onChange(arrayMove(value, from, to));
   };
-
-  if (unavailable) {
-    return (
-      <div className="rounded-[var(--radius-card)] border border-dashed border-line p-6 text-center">
-        <p className="font-semibold">Загрузка фото пока не подключена</p>
-        <p className="mt-1 text-sm text-muted">
-          Нужны ключи Cloudinary (docs/setup-keys.md § 4). Можно продолжить без фото — в карточке
-          будет иконка категории.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <div className="grid gap-3">

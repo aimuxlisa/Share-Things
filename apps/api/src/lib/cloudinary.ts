@@ -27,8 +27,13 @@ export function signUpload(env: Env, folder: string): UploadSignature {
   return { cloudName, apiKey, timestamp, folder, signature };
 }
 
-/** Принимаем только картинки из своего облака Cloudinary. */
+/** Принимаем только свои картинки: из своего облака Cloudinary или загруженные в базу (D-41). */
 export function isOwnCloudinaryUrl(env: Env, url: string): boolean {
+  if (
+    /^\/api\/v1\/uploads\/[a-z0-9]+$/.test(url.slice(env.WEB_URL.length)) &&
+    url.startsWith(env.WEB_URL)
+  )
+    return true;
   if (!env.CLOUDINARY_CLOUD_NAME) return false;
   return url.startsWith(`https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/image/upload/`);
 }
