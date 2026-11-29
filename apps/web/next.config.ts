@@ -4,6 +4,9 @@ import type { NextConfig } from 'next';
 const API_URL = process.env.API_URL ?? 'http://localhost:4000';
 
 const dev = process.env.NODE_ENV !== 'production';
+/** Чат в реальном времени ходит напрямую к API (socket.io), поэтому его адрес нужен в connect-src. */
+const socket = process.env.NEXT_PUBLIC_SOCKET_URL?.replace(/\/$/, '');
+const socketSrc = socket ? ` ${socket} ${socket.replace(/^http/, 'ws')}` : '';
 
 /**
  * Политика безопасности контента (TASKS 19.6). 'unsafe-inline' для скриптов нужен Next
@@ -12,11 +15,12 @@ const dev = process.env.NODE_ENV !== 'production';
  */
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''} https://telegram.org https://accounts.google.com`,
+  // 'unsafe-eval': виджет входа Telegram вычисляет data-onauth через eval (D-39).
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://telegram.org https://accounts.google.com",
   "style-src 'self' 'unsafe-inline' https://accounts.google.com",
   "img-src 'self' data: blob: https://res.cloudinary.com https://upload.wikimedia.org https://thumb.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://t.me https://*.telegram.org https://*.googleusercontent.com",
   "font-src 'self' data:",
-  `connect-src 'self' https://api.cloudinary.com https://accounts.google.com${dev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' https://api.cloudinary.com https://accounts.google.com${socketSrc}${dev ? ' ws: wss:' : ''}`,
   'frame-src https://oauth.telegram.org https://accounts.google.com',
   "worker-src 'self' blob:",
   "object-src 'none'",
