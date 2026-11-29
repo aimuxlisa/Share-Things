@@ -34,3 +34,5 @@ Thumbs.db
 
 # CI добавляется через сайт GitHub (токену нужен scope workflow)
 .github/workflows/
+
+.vercel
