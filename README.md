@@ -75,7 +75,19 @@ Next.js 16 · React 19 · TypeScript 6 · Tailwind 4 · Express 5 · Prisma 7 ·
 
 ## Скиллы Claude Code
 
-Проект собирался с помощью агента Claude Code. Скиллы лежат в [`.claude/skills/`](.claude/skills/); какие из них нужны на каждом этапе, указано в строке «Скиллы» в [TASKS.md](TASKS.md).
+Проект собирался с помощью агента Claude Code. Почти все скиллы взяты из пакета [proweb-skills](https://www.npmjs.com/package/proweb-skills) (версия 0.1.3, 42 скилла в каталоге). Исключение — `karpathy-guidelines` и `unslop`: они перенесены из проекта Rag. Скиллы лежат в [`.claude/skills/`](.claude/skills/). Какие нужны на каждом этапе, указано в строке «Скиллы» в [TASKS.md](TASKS.md).
+
+Установка и проверка (PRD § 13):
+
+```bash
+npx proweb-skills@latest install frontend-design taste impeccable apple-design emil-design-eng prototype --agent claude
+npx proweb-skills@latest install animate find-animation-opportunities review-animations animation-performance remove-animations --agent claude
+npx proweb-skills@latest install gsap-core gsap-react gsap-scrolltrigger gsap-timeline gsap-plugins gsap-performance --agent claude
+npx proweb-skills@latest install threejs-animation threejs-shaders threejs-postprocessing mobile-native ask-sonner pick-ui-library --agent claude
+npx proweb-skills@latest doctor
+```
+
+`anti-ai-slop`, `vercel-react-best-practices`, `break-ui` и остальные `threejs-*` тоже из proweb-skills: их установили ещё в проекте Room-designing и скопировали сюда.
 
 | Группа | Скиллы | Где применялись |
 |---|---|---|
@@ -89,4 +101,4 @@ Next.js 16 · React 19 · TypeScript 6 · Tailwind 4 · Express 5 · Prisma 7 ·
 | Анимации | `animate`, `find-animation-opportunities`, `review-animations`, `improve-animations`, `animation-performance`, `remove-animations`, `animation-vocabulary` | переходы, появление карточек, учёт `prefers-reduced-motion` |
 | GSAP | `gsap-core`, `gsap-react`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-performance` | анимации главной страницы при прокрутке |
 | Three.js | `threejs-fundamentals`, `threejs-react-three-fiber`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-textures`, `threejs-loaders`, `threejs-asset-pipeline`, `threejs-interaction`, `threejs-animation`, `threejs-shaders`, `threejs-postprocessing`, `threejs-performance` | 3D-блок на главной странице и параллакс от гироскопа |
-| Встроенные скиллы агента | `built-in-browser` | проверка сайта на проде, настройка Render и Vercel через браузер |
+| Встроенный скилл Claude (не proweb) | `built-in-browser` | проверка сайта на проде, настройка Render и Vercel через браузер |
