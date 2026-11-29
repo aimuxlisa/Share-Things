@@ -29,7 +29,7 @@ const isLocal = /@(127\.0\.0\.1|localhost)[:/]/.test(url);
 if (!isLocal && !process.argv.includes('--allow-remote')) {
   console.error(
     'Сиды очищают базу. DATABASE_URL указывает не на localhost — остановлено.\n' +
-      'Если это ваша тестовая база (например, Neon dev), запустите: npm run db:seed -- --allow-remote',
+      'Если это ваша тестовая база (например, Neon dev), запустите: npm run db:seed -w @sharethings/api -- --allow-remote',
   );
   process.exit(1);
 }

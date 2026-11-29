@@ -51,7 +51,6 @@
    | `NODE_ENV` | `production` |
    | `DATABASE_URL` | строка из Neon (шаг 1.3) |
    | `JWT_ACCESS_SECRET` | случайная строка ≥ 32 символов (см. ниже) |
-   | `JWT_REFRESH_SECRET` | другая случайная строка ≥ 32 символов |
    | `WEB_URL` | пока `https://example.com`, после шага 3 — адрес Vercel |
    | `PAYMENT_PROVIDER` | `mock` (или `yookassa` после шага 5) |
    | `GEMINI_API_KEY`, `GEMINI_MODEL` | как в локальном `.env` |
@@ -147,7 +146,7 @@
 Seed очищает базу. Запуск с вашего компьютера против Neon:
 
 ```powershell
-$env:DATABASE_URL = "строка из Neon"; npm run db:seed -- --allow-remote
+$env:DATABASE_URL = "строка из Neon"; npm run db:seed -w @sharethings/api -- --allow-remote
 ```
 
 На удалённой базе seed не задаёт демо-пароли — входите через Google/Telegram или зарегистрируйтесь.
