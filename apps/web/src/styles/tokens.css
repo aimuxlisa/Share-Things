@@ -1,0 +1,45 @@
+/*
+ * Дизайн-токены «Pink Graphite» (SPEC § 10.2, D-28).
+ * Светлая «Молоко» — :root, тёмная «Графит» — .dark.
+ * Значения продублированы в src/lib/theme/tokens.ts; тест проверяет совпадение и контраст.
+ */
+
+:root {
+  color-scheme: light;
+  --bg: #f7f4f1;
+  --surface: #ffffff;
+  --surface-2: #efeae6;
+  --line: #e2dcd7;
+  --text: #141317;
+  --text-2: #5e5a63;
+  --accent: #ff5fa2;
+  --on-accent: #141317;
+  --accent-text: #b8125a;
+  --accent-soft: #ffe3ef;
+  --signal: #3f7a00;
+  --signal-fill: #d7ff3a;
+  --on-signal: #141317;
+  --danger: #c62a1e;
+  --focus: #141317;
+  --grain-opacity: 0.015;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0d0d10;
+  --surface: #16161b;
+  --surface-2: #1f1f26;
+  --line: #2b2b34;
+  --text: #f4f2f5;
+  --text-2: #a7a3ae;
+  --accent: #ff6fab;
+  --on-accent: #141317;
+  --accent-text: #ff8dbe;
+  --accent-soft: #3a1626;
+  --signal: #d7ff3a;
+  --signal-fill: #d7ff3a;
+  --on-signal: #141317;
+  --danger: #ff7a6e;
+  --focus: #ffffff;
+  --grain-opacity: 0.03;
+}

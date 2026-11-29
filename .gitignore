@@ -1,0 +1,36 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# env
+.env
+.env.*
+!.env.example
+
+# local database (PGlite, D-27)
+.pglite/
+
+# generated
+apps/api/src/generated/
+
+# tests
+test-results/
+playwright-report/
+blob-report/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Claude local settings
+.claude/settings.local.json
+
+# CI добавляется через сайт GitHub (токену нужен scope workflow)
+.github/workflows/

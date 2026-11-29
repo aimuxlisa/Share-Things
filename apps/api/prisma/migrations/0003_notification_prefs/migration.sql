@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "User" ADD COLUMN "notifyWeb" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN "notifyTelegram" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN "notifyEmail" BOOLEAN NOT NULL DEFAULT false;

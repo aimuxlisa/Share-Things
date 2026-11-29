@@ -1,0 +1,12 @@
+node_modules
+.next
+dist
+coverage
+package-lock.json
+apps/api/src/generated
+apps/api/prisma/migrations
+.pglite
+.claude
+test-results
+playwright-report
+*.md

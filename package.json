@@ -1,0 +1,59 @@
+{
+  "name": "sharethings",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ShareThings — аренда вещей между людьми: сайт, Telegram Mini App и бот",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n db,api,web,bot -c magenta,blue,cyan,yellow \"npm:dev:db\" \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:bot\"",
+    "dev:db": "npm run db:local -w @sharethings/api",
+    "dev:api": "npm run dev -w @sharethings/api",
+    "dev:web": "npm run dev -w @sharethings/web",
+    "dev:bot": "npm run dev -w @sharethings/bot",
+    "build": "npm run build -w @sharethings/web",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "db:migrate": "npm run db:migrate -w @sharethings/api",
+    "db:seed": "npm run db:seed -w @sharethings/api",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.0.7",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.4.6",
+    "eslint-config-prettier": "^10.1.0",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs}": [
+      "eslint --fix --max-warnings=0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml}": "prettier --write"
+  }
+}

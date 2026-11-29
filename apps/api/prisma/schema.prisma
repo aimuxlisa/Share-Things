@@ -1,0 +1,626 @@
+// Модель данных ShareThings (SPEC § 3, D-30).
+// Деньги — BigInt в копейках (D-18). Даты брони — startAt/endAt, полуинтервал [start, end).
+// Ограничения, которые Prisma не описывает (exclusion, GiST, trigram), — в SQL миграции.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Перечисления ----------
+
+enum Role {
+  user
+  admin
+}
+
+enum AuthProvider {
+  password
+  google
+  telegram
+}
+
+enum VerificationType {
+  email
+  telegram
+  phone
+}
+
+enum ItemStatus {
+  draft
+  active
+  paused
+  blocked
+}
+
+enum ItemCondition {
+  new
+  like_new
+  good
+  fair
+}
+
+enum BookingStatus {
+  pending
+  approved
+  paid
+  handed_over
+  returned
+  completed
+  rejected
+  cancelled
+  expired
+  disputed
+}
+
+enum ProtocolKind {
+  handover
+  return
+}
+
+enum PaymentKind {
+  rent
+  deposit_hold
+  subscription
+}
+
+enum PaymentStatus {
+  pending
+  waiting_capture
+  succeeded
+  canceled
+  refunded
+}
+
+enum PayoutStatus {
+  pending
+  paid
+}
+
+enum ReviewRole {
+  renter
+  owner
+}
+
+enum ReportTarget {
+  user
+  item
+  message
+}
+
+enum ReportStatus {
+  open
+  resolved
+  rejected
+}
+
+enum DisputeStatus {
+  open
+  resolved
+}
+
+enum SubscriptionPlan {
+  premium_month
+  premium_year
+}
+
+enum SubscriptionStatus {
+  active
+  canceled
+  expired
+  /// Ждёт первой оплаты (TASKS 16.2).
+  pending
+}
+
+// ---------- Пользователи и вход ----------
+
+model User {
+  id                    String    @id @default(cuid())
+  email                 String?   @unique
+  passwordHash          String?
+  name                  String
+  avatarUrl             String?
+  city                  String?
+  bio                   String?
+  phone                 String?
+  role                  Role      @default(user)
+  ratingAvg             Float     @default(0)
+  ratingCount           Int       @default(0)
+  dealsCount            Int       @default(0)
+  responseMinutesMedian Int?
+  trustScore            Int       @default(0)
+  isBlocked             Boolean   @default(false)
+  telegramChatId        BigInt?   @unique
+  /// Каналы уведомлений (TASKS 15.7). Почта — пока без отправителя, выключена.
+  notifyWeb             Boolean   @default(true)
+  notifyTelegram        Boolean   @default(true)
+  notifyEmail           Boolean   @default(false)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  deletedAt             DateTime?
+
+  identities      AuthIdentity[]
+  refreshTokens   RefreshToken[]
+  verifications   Verification[]
+  items           Item[]
+  rentals         Booking[]                 @relation("BookingRenter")
+  ownerBookings   Booking[]                 @relation("BookingOwner")
+  bookingEvents   BookingEvent[]
+  reviewsWritten  Review[]                  @relation("ReviewAuthor")
+  reviewsReceived Review[]                  @relation("ReviewTarget")
+  messages        Message[]
+  participants    ConversationParticipant[]
+  favorites       Favorite[]
+  reports         Report[]                  @relation("ReportAuthor")
+  disputesOpened  Dispute[]                 @relation("DisputeOpener")
+  disputesSolved  Dispute[]                 @relation("DisputeResolver")
+  notifications   Notification[]
+  subscriptions   Subscription[]
+  payouts         Payout[]
+  aiUsage         AiUsage[]
+  badges          UserBadge[]
+  auditLogs       AuditLog[]
+}
+
+model AuthIdentity {
+  id             String       @id @default(cuid())
+  userId         String
+  provider       AuthProvider
+  providerUserId String
+  createdAt      DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  userAgent String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Verification {
+  userId     String
+  type       VerificationType
+  verifiedAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, type])
+}
+
+// ---------- Каталог ----------
+
+model Category {
+  id       String  @id @default(cuid())
+  slug     String  @unique
+  nameRu   String
+  nameUz   String
+  nameEn   String
+  icon     String
+  position Int     @default(0)
+  parentId String?
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  items    Item[]
+}
+
+model Item {
+  id               String        @id @default(cuid())
+  ownerId          String
+  categoryId       String
+  title            String
+  description      String
+  condition        ItemCondition @default(good)
+  pricePerHour     BigInt?
+  pricePerDay      BigInt
+  weekDiscountPct  Int           @default(0)
+  monthDiscountPct Int           @default(0)
+  deposit          BigInt?
+  estimatedValue   BigInt
+  minDays          Int           @default(1)
+  maxDays          Int           @default(30)
+  instantBook      Boolean       @default(false)
+  rules            String?
+  /// Точная точка видна только после оплаты брони (AC-07).
+  lat              Float
+  lng              Float
+  address          String?
+  areaLabel        String
+  status           ItemStatus    @default(draft)
+  model3dUrl       String?
+  viewsCount       Int           @default(0)
+  ratingAvg        Float         @default(0)
+  ratingCount      Int           @default(0)
+  boostedUntil     DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  owner         User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  category      Category       @relation(fields: [categoryId], references: [id])
+  photos        ItemPhoto[]
+  blocks        ItemBlock[]
+  bookings      Booking[]
+  reviews       Review[]
+  favorites     Favorite[]
+  conversations Conversation[]
+
+  @@index([ownerId])
+  @@index([categoryId, status])
+  @@index([status, createdAt])
+}
+
+model ItemPhoto {
+  id       String  @id @default(cuid())
+  itemId   String
+  url      String
+  publicId String?
+  position Int     @default(0)
+  width    Int?
+  height   Int?
+
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, position])
+}
+
+/// Даты, закрытые владельцем вручную.
+model ItemBlock {
+  id      String   @id @default(cuid())
+  itemId  String
+  startAt DateTime
+  endAt   DateTime
+  note    String?
+
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, startAt])
+}
+
+model Favorite {
+  userId    String
+  itemId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([userId, itemId])
+  @@index([itemId])
+}
+
+// ---------- Сделка ----------
+
+model Booking {
+  id             String        @id @default(cuid())
+  /// Короткий номер для «билета аренды».
+  number         Int           @unique @default(autoincrement())
+  itemId         String
+  renterId       String
+  ownerId        String
+  startAt        DateTime
+  endAt          DateTime
+  status         BookingStatus @default(pending)
+  /// Разбивка из calculatePrice (packages/shared), суммы строками.
+  priceBreakdown Json
+  rent           BigInt
+  commission     BigInt
+  deposit        BigInt
+  total          BigInt
+  promoCodeId    String?
+  message        String?
+  expiresAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  item         Item               @relation(fields: [itemId], references: [id])
+  renter       User               @relation("BookingRenter", fields: [renterId], references: [id])
+  owner        User               @relation("BookingOwner", fields: [ownerId], references: [id])
+  promoCode    PromoCode?         @relation(fields: [promoCodeId], references: [id])
+  events       BookingEvent[]
+  protocols    HandoverProtocol[]
+  payments     Payment[]
+  payouts      Payout[]
+  reviews      Review[]
+  dispute      Dispute?
+  conversation Conversation?
+
+  @@index([itemId, startAt])
+  @@index([renterId, status])
+  @@index([ownerId, status])
+  @@index([status, expiresAt])
+}
+
+/// История переходов статуса — основа таймлайна сделки.
+model BookingEvent {
+  id        String         @id @default(cuid())
+  bookingId String
+  from      BookingStatus?
+  to        BookingStatus
+  actorId   String?
+  payload   Json?
+  createdAt DateTime       @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  actor   User?   @relation(fields: [actorId], references: [id])
+
+  @@index([bookingId, createdAt])
+}
+
+model HandoverProtocol {
+  id                  String       @id @default(cuid())
+  bookingId           String
+  kind                ProtocolKind
+  photos              String[]
+  checklist           Json
+  note                String?
+  confirmedByOwnerAt  DateTime?
+  confirmedByRenterAt DateTime?
+  aiDamageReport      Json?
+  createdAt           DateTime     @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@unique([bookingId, kind])
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  bookingId         String?
+  subscriptionId    String?
+  provider          String
+  providerPaymentId String?       @unique
+  kind              PaymentKind
+  amount            BigInt
+  status            PaymentStatus @default(pending)
+  idempotenceKey    String        @unique
+  raw               Json?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  booking      Booking?      @relation(fields: [bookingId], references: [id])
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id])
+
+  @@index([bookingId])
+}
+
+/// Журнал «к выплате» владельцу; реальные выплаты вне объёма (PRD § 10).
+model Payout {
+  id        String       @id @default(cuid())
+  ownerId   String
+  bookingId String
+  amount    BigInt
+  status    PayoutStatus @default(pending)
+  createdAt DateTime     @default(now())
+
+  owner   User    @relation(fields: [ownerId], references: [id])
+  booking Booking @relation(fields: [bookingId], references: [id])
+
+  @@index([ownerId, status])
+}
+
+model Review {
+  id           String     @id @default(cuid())
+  bookingId    String
+  authorId     String
+  targetUserId String
+  itemId       String?
+  role         ReviewRole
+  rating       Int
+  text         String?
+  photos       String[]
+  /// null — ещё скрыт (слепое раскрытие, этап 11).
+  publishedAt  DateTime?
+  createdAt    DateTime   @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  author  User    @relation("ReviewAuthor", fields: [authorId], references: [id])
+  target  User    @relation("ReviewTarget", fields: [targetUserId], references: [id])
+  item    Item?   @relation(fields: [itemId], references: [id])
+
+  @@unique([bookingId, authorId])
+  @@index([targetUserId, publishedAt])
+  @@index([itemId, publishedAt])
+}
+
+model Dispute {
+  id             String        @id @default(cuid())
+  bookingId      String        @unique
+  openedById     String
+  reason         String
+  status         DisputeStatus @default(open)
+  resolution     String?
+  /// Сколько копеек залога удержано по решению.
+  capturedAmount BigInt?
+  aiSummary      Json?
+  resolvedById   String?
+  createdAt      DateTime      @default(now())
+  resolvedAt     DateTime?
+
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  openedBy   User    @relation("DisputeOpener", fields: [openedById], references: [id])
+  resolvedBy User?   @relation("DisputeResolver", fields: [resolvedById], references: [id])
+}
+
+// ---------- Чат ----------
+
+/// Разговор о вещи до брони или о конкретной брони.
+model Conversation {
+  id            String   @id @default(cuid())
+  itemId        String?
+  bookingId     String?  @unique
+  lastMessageAt DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  item         Item?                     @relation(fields: [itemId], references: [id])
+  booking      Booking?                  @relation(fields: [bookingId], references: [id])
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@index([itemId])
+}
+
+model ConversationParticipant {
+  conversationId String
+  userId         String
+  lastReadAt     DateTime?
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String   @id @default(cuid())
+  conversationId String
+  senderId       String?
+  text           String
+  attachments    String[]
+  /// Системное сообщение о смене статуса брони.
+  isSystem       Boolean  @default(false)
+  /// Найдены и замаскированы контакты (AC-08).
+  flagged        Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User?        @relation(fields: [senderId], references: [id])
+
+  @@index([conversationId, createdAt])
+}
+
+// ---------- Модерация и уведомления ----------
+
+model Report {
+  id         String       @id @default(cuid())
+  reporterId String
+  targetType ReportTarget
+  targetId   String
+  reason     String
+  status     ReportStatus @default(open)
+  createdAt  DateTime     @default(now())
+
+  reporter User @relation("ReportAuthor", fields: [reporterId], references: [id])
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+/// Надёжная отправка в бот и email с ретраями.
+model Outbox {
+  id            String    @id @default(cuid())
+  type          String
+  payload       Json
+  attempts      Int       @default(0)
+  nextAttemptAt DateTime  @default(now())
+  lastError     String?
+  sentAt        DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([sentAt, nextAttemptAt])
+}
+
+// ---------- Бизнес ----------
+
+model Subscription {
+  id               String             @id @default(cuid())
+  userId           String
+  plan             SubscriptionPlan
+  status           SubscriptionStatus @default(active)
+  currentPeriodEnd DateTime
+  paymentMethodId  String?
+  createdAt        DateTime           @default(now())
+  canceledAt       DateTime?
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payments Payment[]
+
+  @@index([userId, status])
+}
+
+model PromoCode {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  percent   Int?
+  amount    BigInt?
+  validFrom DateTime  @default(now())
+  validTo   DateTime?
+  maxUses   Int?
+  used      Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  bookings Booking[]
+}
+
+model AiUsage {
+  userId String
+  date   DateTime @db.Date
+  count  Int      @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, date])
+}
+
+model Badge {
+  id          String @id @default(cuid())
+  slug        String @unique
+  title       String
+  description String
+  icon        String
+
+  users UserBadge[]
+}
+
+model UserBadge {
+  userId    String
+  badgeId   String
+  awardedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, badgeId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  adminId   String
+  action    String
+  target    String
+  payload   Json?
+  createdAt DateTime @default(now())
+
+  admin User @relation(fields: [adminId], references: [id])
+
+  @@index([createdAt])
+}
