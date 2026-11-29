@@ -384,7 +384,7 @@
 - [ ] **19.5.** P1 i18n RU/UZ/EN, переключатель языка.
 - [x] **19.6.** P0 Безопасность: helmet/CSP, rate limit, npm audit, проверка `.env`.
 - [ ] **19.7.** P0 Sentry на web и api, логи pino, `/health`.
-- [ ] **19.8.** P0 Деплой: web → Vercel, api + bot → Render, БД → Neon, вебхуки ЮKassa и Telegram на прод-URL.
+- [x] **19.8.** P0 Деплой: web → Vercel, api + bot → Render, БД → Neon, вебхуки ЮKassa и Telegram на прод-URL.
 - [x] **19.9.** P0 Юридические страницы: правила, политика конфиденциальности, оферта (шаблоны, пометка «демо»).
 
 ✅ CHECKPOINT 19: прод-версия доступна по ссылке, Lighthouse ≥ 90.
@@ -546,4 +546,14 @@
 - Документы: docs/test-report.md, docs/architecture.md (архитектура, состояния брони), README (возможности, демо-аккаунты).
 - Не сделано: всё, что требует деплоя и ключей (19.8, 20.2.6 с ЮKassa, 20.3, Lighthouse), опрос и презентация (21.3–21.7).
 - `npm run check` — 0 ошибок; `npm test` — 240/240.
+
+### 29.11.2026 — Деплой (19.8) и правки после первого показа
+
+- Прод: сайт https://share-things-phi.vercel.app (Vercel), API https://sharethings-api.onrender.com и бот `sharethings-bot` (Render), БД Neon (Frankfurt). Бот отвечает на /start через webhook.
+- Исправлено при деплое: `prepare: husky || true`, установка с dev-зависимостями на Vercel (`apps/web/vercel.json`), опечатка в Start Command бота, переменные Vercel (API_URL, NEXT_PUBLIC_*), CSP для фото, виджета Telegram и websocket чата.
+- Цены в сумах (D-40), тарифы Premium 49 000 / 490 000 сум, промокод SAVE50K.
+- Сиды: 3 новые категории, 93 вещи с фото Wikimedia Commons, 50 завершённых сделок с отзывами.
+- Переключатель темы — только светлая и тёмная; ссылка Premium в шапке и меню.
+- Тестовая оплата на демо-сервере — флаг `ALLOW_MOCK_PAYMENTS=true` (в проде без флага выключена).
+- Не сделано: ЮKassa (недоступна из Узбекистана), Cloudinary (недоступен в регионе), Sentry, Web Push, видео к товарам.
 
