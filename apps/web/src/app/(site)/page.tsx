@@ -5,6 +5,8 @@ import { ItemCard, type ItemCardData } from '@/components/composite/ItemCard';
 import { CategoryMarquee, type MarqueeCategory } from '@/components/home/CategoryMarquee';
 import { HeroBento } from '@/components/home/HeroBento';
 import { ProtectionScroll } from '@/components/home/ProtectionScroll';
+import { Reveal, SectionTitle } from '@/components/motion/Reveal';
+import { VelocityMarquee } from '@/components/motion/VelocityMarquee';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Display';
 import { serverGet } from '@/lib/serverApi';
@@ -48,9 +50,9 @@ export default async function Home() {
 
       <section aria-labelledby="nearby" className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="nearby" className="font-display text-3xl font-bold tracking-tight">
+          <SectionTitle id="nearby" index="01">
             Рядом с вами
-          </h2>
+          </SectionTitle>
           <Button asChild variant="ghost">
             <Link href="/catalog">
               Весь каталог <ArrowRight size={18} aria-hidden />
@@ -59,26 +61,28 @@ export default async function Home() {
         </div>
         {/* При 3 колонках 4-я карточка осталась бы одна в строке — прячем её до xl. */}
         {items.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:[&>*:nth-child(4)]:hidden xl:grid-cols-4 xl:[&>*:nth-child(4)]:flex">
+          <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:[&>*:nth-child(4)]:hidden xl:grid-cols-4 xl:[&>*:nth-child(4)]:flex">
             {items.map((item) => (
               <ItemCard key={item.id} item={item} />
             ))}
-          </div>
+          </Reveal>
         ) : (
           <p className="text-muted">Каталог загружается — загляните через минуту.</p>
         )}
       </section>
 
+      <VelocityMarquee words={['Делись', 'Арендуй', 'Экономь', 'Возвращай']} />
+
       <ProtectionScroll />
 
       {reviews && reviews.length > 0 && (
         <section aria-labelledby="reviews" className="grid grid-cols-[minmax(0,1fr)] gap-6">
-          <h2 id="reviews" className="font-display text-3xl font-bold tracking-tight">
+          <SectionTitle id="reviews" index="02">
             Что говорят арендаторы
-          </h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          </SectionTitle>
+          <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {reviews.slice(0, 3).map((r) => (
-              <li
+              <div
                 key={r.id}
                 className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-6"
               >
@@ -106,11 +110,13 @@ export default async function Home() {
                     )}
                   </span>
                 </footer>
-              </li>
+              </div>
             ))}
-          </ul>
+          </Reveal>
         </section>
       )}
+
+      <VelocityMarquee inverse words={['Сдай вещь', 'Заработай', 'Помоги соседу']} />
 
       <BentoGrid aria-label="Сдать вещь">
         <BentoCell
@@ -127,7 +133,7 @@ export default async function Home() {
               порчи.
             </p>
           </div>
-          <Button asChild size="lg" variant="secondary">
+          <Button asChild size="lg" variant="secondary" data-magnetic>
             <Link href="/items/new">
               Сдать вещь <ArrowRight size={18} aria-hidden />
             </Link>

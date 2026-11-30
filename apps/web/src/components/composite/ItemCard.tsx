@@ -33,6 +33,7 @@ export function ItemCard({ item, className }: { item: ItemCardData; className?: 
   const Icon = item.icon;
   return (
     <article
+      data-cursor="Смотреть"
       className={cn(
         'group relative flex min-w-0 flex-col rounded-[var(--radius-card)] border border-line bg-surface p-3 transition-[border-color,transform] duration-200 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--line)_50%,var(--text))]',
         className,

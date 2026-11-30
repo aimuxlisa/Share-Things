@@ -1,4 +1,5 @@
 import { Camera, Drill, Projector, Tent, type LucideIcon } from 'lucide-react';
+import { CountUp } from '../motion/CountUp';
 import Link from 'next/link';
 import { BentoCell, BentoGrid } from '../composite/Bento';
 import { AiSearch } from './AiSearch';
@@ -42,7 +43,7 @@ export function HeroBento({
       <BentoCell tone="accent" className="flex flex-col justify-between gap-2">
         <p className="text-sm font-medium">Рядом с вами</p>
         <p className="font-mono text-5xl leading-none font-semibold tracking-tight">
-          {nearbyCount.toLocaleString('ru-RU')}
+          <CountUp value={nearbyCount} />
         </p>
         <p className="text-sm">вещей в радиусе {radiusKm} км</p>
       </BentoCell>
@@ -50,7 +51,7 @@ export function HeroBento({
       <BentoCell tone="inverse" className="flex flex-col justify-between gap-2">
         <p className="text-sm opacity-75">Сделок через ShareThings</p>
         <p className="font-mono text-5xl leading-none font-semibold tracking-tight">
-          {deals.toLocaleString('ru-RU')}
+          <CountUp value={deals} />
         </p>
         <p className="text-sm opacity-75">вещи вернулись владельцам</p>
       </BentoCell>
