@@ -40,7 +40,7 @@ export default async function Home() {
   const items = nearby?.items ?? [];
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-16 py-6 sm:py-10">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12 py-6 sm:py-10">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
         <HeroBento
           nearbyCount={nearby?.total ?? 0}

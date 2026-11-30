@@ -47,7 +47,7 @@ export function ProtectionScroll() {
           scrollTrigger: {
             trigger: root.current,
             start: 'top top',
-            end: '+=1200',
+            end: '+=700',
             pin: true,
             scrub: 0.6,
           },
@@ -69,7 +69,7 @@ export function ProtectionScroll() {
     <section
       ref={root}
       aria-labelledby="protection"
-      className="grid min-h-[min(100svh,760px)] content-center gap-8 rounded-[var(--radius-card)] bg-text p-6 text-bg sm:p-10"
+      className="grid content-start gap-8 rounded-[var(--radius-card)] bg-text p-6 text-bg sm:p-10"
     >
       <h2 id="protection" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
         Как защищена сделка

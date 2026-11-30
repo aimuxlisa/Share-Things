@@ -26,7 +26,7 @@ export function HeroBento({
 }) {
   return (
     <HeroMotion>
-      <BentoGrid className="lg:auto-rows-[150px]">
+      <BentoGrid className="lg:auto-rows-[minmax(150px,auto)]">
         <BentoCell
           cols={3}
           rows={2}
