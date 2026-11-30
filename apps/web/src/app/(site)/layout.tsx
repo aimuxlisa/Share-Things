@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Cursor } from '@/components/motion/Cursor';
+import { PageTransitions } from '@/components/motion/PageTransitions';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { AssistantButton } from '@/components/layout/AssistantButton';
 import { MobileTabBar } from '@/components/layout/MobileTabBar';
@@ -24,6 +25,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <MobileTabBar />
       <SmoothScroll />
       <Cursor />
+      <PageTransitions />
     </>
   );
 }

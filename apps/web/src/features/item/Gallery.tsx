@@ -70,6 +70,7 @@ export function Gallery({
       <div className="group relative" onKeyDown={onKey}>
         <div
           ref={track}
+          style={{ viewTransitionName: 'item-photo' }}
           tabIndex={0}
           aria-label={`Фото ${index + 1} из ${photos.length}. Стрелки влево и вправо листают`}
           className="flex aspect-[4/3] snap-x snap-mandatory overflow-x-auto rounded-[var(--radius-card)] bg-surface-2 [scrollbar-width:none] sm:aspect-[16/10]"
