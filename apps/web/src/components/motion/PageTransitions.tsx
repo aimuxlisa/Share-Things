@@ -23,13 +23,13 @@ export function PageTransitions() {
   useEffect(() => {
     if (!motion || !('startViewTransition' in document)) return;
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
-        return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target instanceof Element ? e.target.closest('a') : null;
       if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || url.pathname === location.pathname) return;
       e.preventDefault();
+      e.stopPropagation(); // иначе Next Link сам начнёт навигацию без перехода
 
       // Фото кликнутой карточки получает то же имя, что и галерея на странице вещи.
       const photo = a.closest('article')?.querySelector<HTMLElement>('img, svg');
@@ -51,8 +51,8 @@ export function PageTransitions() {
         if (photo) photo.style.viewTransitionName = '';
       });
     };
-    document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
   }, [motion, router]);
 
   return null;
