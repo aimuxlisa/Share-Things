@@ -235,3 +235,20 @@
 .page-in {
   animation: page-in 220ms var(--ease-out);
 }
+
+/* Карточки каталога въезжают каскадом при загрузке и догрузке. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-in {
+    animation: card-in 600ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+}
+.lite .card-in {
+  animation: none;
+}

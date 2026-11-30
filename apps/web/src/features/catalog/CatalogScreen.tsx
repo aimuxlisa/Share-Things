@@ -12,7 +12,15 @@ import {
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+} from 'react';
 import { ItemCard, type ItemCardData } from '@/components/composite/ItemCard';
 import { Button } from '@/components/ui/Button';
 import { DialogClose, Sheet } from '@/components/ui/Dialog';
@@ -223,12 +231,13 @@ export function CatalogScreen() {
           )}
           aria-busy={loading}
         >
-          {result?.items.map((item) => (
+          {result?.items.map((item, i) => (
             <div
               key={item.id}
               onMouseEnter={() => setActiveId(item.id)}
               onMouseLeave={() => setActiveId(null)}
-              className="grid"
+              className="card-in grid"
+              style={{ '--i': i % 12 } as CSSProperties}
             >
               <ItemCard item={item} />
             </div>

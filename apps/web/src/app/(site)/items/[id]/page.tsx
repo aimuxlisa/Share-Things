@@ -28,6 +28,8 @@ import {
 } from '@/features/item/ItemClient';
 import type { ItemDetail } from '@/features/items/types';
 import { serverGet } from '@/lib/serverApi';
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
+import type { CSSProperties } from 'react';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -146,11 +148,16 @@ export default async function ItemPage({ params }: Props) {
 
       <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:[&>:not([data-booking])]:col-start-1">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
-          <Gallery photos={item.photos} title={item.title} categoryIcon={item.category.icon} />
+          <div className="card-in grid">
+            <Gallery photos={item.photos} title={item.title} categoryIcon={item.category.icon} />
+          </div>
           {item.model3dUrl && <ModelPreview url={item.model3dUrl} title={item.title} />}
         </div>
 
-        <header className="grid grid-cols-[minmax(0,1fr)] gap-3">
+        <header
+          style={{ '--i': 3 } as CSSProperties}
+          className="card-in grid grid-cols-[minmax(0,1fr)] gap-3"
+        >
           <div className="flex flex-wrap gap-2">
             {item.instantBook && <Badge tone="signal">Мгновенная бронь</Badge>}
             <Badge>{ITEM_CONDITION_LABEL[item.condition]}</Badge>
@@ -235,7 +242,7 @@ export default async function ItemPage({ params }: Props) {
           )}
         </section>
 
-        <section aria-labelledby="about" className="grid gap-3">
+        <section data-reveal aria-labelledby="about" className="grid gap-3">
           <h2 id="about" className="font-display text-2xl font-bold">
             Описание
           </h2>
@@ -268,7 +275,7 @@ export default async function ItemPage({ params }: Props) {
           )}
         </section>
 
-        <section aria-labelledby="protection" className="grid gap-4">
+        <section data-reveal aria-labelledby="protection" className="grid gap-4">
           <h2 id="protection" className="font-display text-2xl font-bold">
             Сделка под защитой
           </h2>
@@ -286,14 +293,14 @@ export default async function ItemPage({ params }: Props) {
           </ul>
         </section>
 
-        <section aria-labelledby="reviews" className="grid gap-4">
+        <section data-reveal aria-labelledby="reviews" className="grid gap-4">
           <h2 id="reviews" className="font-display text-2xl font-bold">
             Отзывы
           </h2>
           <ReviewsSection itemId={item.id} total={item.ratingCount} />
         </section>
 
-        <section aria-labelledby="where" className="grid gap-4">
+        <section data-reveal aria-labelledby="where" className="grid gap-4">
           <h2 id="where" className="font-display text-2xl font-bold">
             Где забрать
           </h2>
@@ -307,7 +314,11 @@ export default async function ItemPage({ params }: Props) {
       </div>
 
       {similar && similar.length > 0 && (
-        <section aria-labelledby="similar" className="grid grid-cols-[minmax(0,1fr)] gap-5">
+        <section
+          data-reveal
+          aria-labelledby="similar"
+          className="grid grid-cols-[minmax(0,1fr)] gap-5"
+        >
           <h2 id="similar" className="font-display text-2xl font-bold">
             Похожие рядом
           </h2>
@@ -318,6 +329,7 @@ export default async function ItemPage({ params }: Props) {
           </div>
         </section>
       )}
+      <ScrollReveal />
     </div>
   );
 }
