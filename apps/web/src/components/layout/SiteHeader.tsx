@@ -32,7 +32,13 @@ export function SiteHeader() {
           <div className="hidden sm:block">
             <ThemeToggle />
           </div>
-          <Button asChild variant="secondary" size="sm" className="hidden md:inline-flex">
+          <Button
+            asChild
+            variant="secondary"
+            size="sm"
+            className="hidden md:inline-flex"
+            data-magnetic
+          >
             <Link href="/items/new">
               <Plus size={16} aria-hidden /> Сдать вещь
             </Link>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ThemeToggle } from '../theme/ThemeToggle';
+import { FooterWordmark } from '../motion/FooterWordmark';
 import { Logo } from './Logo';
 
 const COLUMNS = [
@@ -61,6 +62,7 @@ export function SiteFooter() {
       <p className="mx-auto mt-10 max-w-7xl px-5 text-sm text-muted sm:px-8">
         © {new Date().getFullYear()} ShareThings · дипломный проект · карты © OpenStreetMap
       </p>
+      <FooterWordmark />
     </footer>
   );
 }
