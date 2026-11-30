@@ -253,6 +253,35 @@
   animation: none;
 }
 
+/* Premium: слова заголовка поднимаются из-под маски, корона покачивается. */
+@keyframes premium-word {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+}
+@keyframes premium-crown {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg) translateY(-6%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .premium-word {
+    animation: premium-word 900ms var(--ease-out) both;
+    animation-delay: calc(150ms + var(--i, 0) * 110ms);
+  }
+  .premium-crown {
+    transform-origin: 50% 90%;
+    animation: premium-crown 3.2s ease-in-out infinite;
+  }
+}
+.lite :is(.premium-word, .premium-crown) {
+  animation: none;
+}
+
 /* View Transitions: старая страница уходит назад, новая выезжает снизу шторкой. */
 .vt-nav .page-in,
 .vt-nav .card-in {

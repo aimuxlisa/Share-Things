@@ -9,8 +9,16 @@ import { useMotionAllowed } from '../home/useMotionAllowed';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** Дочерние элементы выезжают снизу каскадом, когда блок входит в экран. */
-export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+export function Reveal({
+  children,
+  className,
+  as: Tag = 'div',
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: 'div' | 'section' | 'tbody';
+}) {
+  const ref = useRef<HTMLElement>(null);
   const motion = useMotionAllowed();
   useGSAP(
     () => {
@@ -27,9 +35,9 @@ export function Reveal({ children, className }: { children: ReactNode; className
     { scope: ref, dependencies: [motion] },
   );
   return (
-    <div ref={ref} className={className}>
+    <Tag ref={ref as never} className={className}>
       {children}
-    </div>
+    </Tag>
   );
 }
 
