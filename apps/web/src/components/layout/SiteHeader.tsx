@@ -10,7 +10,7 @@ import { UserMenu } from './UserMenu';
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,var(--bg)_86%,transparent)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1760px] items-center gap-4 px-5 sm:px-8">
         <Logo />
 
         <HeaderSearch />

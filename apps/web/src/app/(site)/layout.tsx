@@ -19,7 +19,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         К содержимому
       </a>
       <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <main id="main" className="mx-auto w-full max-w-[1760px] px-5 sm:px-8">
         {children}
       </main>
       <SiteFooter />

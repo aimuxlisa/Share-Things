@@ -34,7 +34,7 @@ const COLUMNS = [
 export function SiteFooter() {
   return (
     <footer data-site-footer className="mt-24 border-t border-line pb-24 md:pb-10">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-10 sm:px-8 md:grid-cols-[1.5fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-[1760px] gap-10 px-5 pt-10 sm:px-8 md:grid-cols-[1.5fr_repeat(3,1fr)]">
         <div className="grid content-start gap-3">
           <Logo />
           <p className="max-w-xs text-[15px] text-muted">
@@ -59,7 +59,7 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <p className="mx-auto mt-10 max-w-7xl px-5 text-sm text-muted sm:px-8">
+      <p className="mx-auto mt-10 max-w-[1760px] px-5 text-sm text-muted sm:px-8">
         © {new Date().getFullYear()} ShareThings · дипломный проект · карты © OpenStreetMap
       </p>
       <FooterWordmark />
