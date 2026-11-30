@@ -294,3 +294,22 @@
 .preloader {
   animation: preloader-bail 0.3s 4s forwards;
 }
+
+/* Фото в карточках чуть смещается при прокрутке (параллакс без JS, scroll-driven animations). */
+@keyframes card-parallax {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.lite):not(.tma) .card-parallax {
+      scale: 1.12;
+      animation: card-parallax linear both;
+      animation-timeline: view();
+    }
+  }
+}

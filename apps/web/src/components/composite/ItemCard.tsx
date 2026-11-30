@@ -49,7 +49,7 @@ export function ItemCard({ item, className }: { item: ItemCardData; className?: 
             alt=""
             loading="lazy"
             decoding="async"
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="card-parallax size-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
           />
         ) : Icon ? (
           <Icon size={64} strokeWidth={1} aria-hidden />

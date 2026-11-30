@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Cursor } from '@/components/motion/Cursor';
+import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { Preloader } from '@/components/motion/Preloader';
 import { PageTransitions } from '@/components/motion/PageTransitions';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
@@ -12,6 +13,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <Preloader />
+      <ScrollProgress />
       <a
         href="#main"
         className="sr-only z-50 rounded-full bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

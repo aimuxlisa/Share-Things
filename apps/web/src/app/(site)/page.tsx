@@ -5,6 +5,7 @@ import { ItemCard, type ItemCardData } from '@/components/composite/ItemCard';
 import { CategoryMarquee, type MarqueeCategory } from '@/components/home/CategoryMarquee';
 import { HeroBento } from '@/components/home/HeroBento';
 import { ProtectionScroll } from '@/components/home/ProtectionScroll';
+import { Manifesto } from '@/components/motion/Manifesto';
 import { Reveal, SectionTitle } from '@/components/motion/Reveal';
 import { VelocityMarquee } from '@/components/motion/VelocityMarquee';
 import { Button } from '@/components/ui/Button';
@@ -47,6 +48,11 @@ export default async function Home() {
         />
         <CategoryMarquee categories={categories ?? []} />
       </div>
+
+      <Manifesto
+        text="Дрелью пользуются пятнадцать минут за всю жизнь. Зачем покупать то, что уже лежит у соседа? Бери на день, плати меньше, возвращай."
+        accent={['соседа', 'возвращай']}
+      />
 
       <section aria-labelledby="nearby" className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
