@@ -35,6 +35,15 @@ export function PhotoCloud({ photos }: { photos: CloudPhoto[] }) {
   useGSAP(
     () => {
       if (!motion) return;
+      const st = { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: 0.8 };
+      gsap.utils.toArray<HTMLElement>('.pc-photo').forEach((el) => {
+        const speed = Number(el.dataset.speed);
+        gsap.fromTo(
+          el,
+          { yPercent: 120 * speed, rotation: Number(el.dataset.rot) * 2.5 },
+          { yPercent: -120 * speed, rotation: 0, ease: 'none', scrollTrigger: st },
+        );
+      });
       gsap.fromTo(
         '.pc-title',
         { scale: 0.7, opacity: 0.2 },
@@ -59,7 +68,7 @@ export function PhotoCloud({ photos }: { photos: CloudPhoto[] }) {
     <section
       ref={ref}
       aria-label="Вещи рядом"
-      className="relative -mx-5 grid min-h-[50vh] place-items-center overflow-hidden sm:-mx-8 sm:min-h-[60vh]"
+      className="relative -mx-5 grid min-h-[80vh] place-items-center overflow-hidden sm:-mx-8 sm:min-h-[110vh]"
     >
       {photos.slice(0, SPOTS.length).map((p, i) => {
         const s = SPOTS[i]!;
