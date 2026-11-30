@@ -17,7 +17,7 @@ import { Field } from '@/components/ui/Field';
 import { Input } from '@/components/ui/Input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { GoogleButton, TelegramButton } from '@/features/auth/ProviderButtons';
+import { GoogleButton } from '@/features/auth/ProviderButtons';
 import { ApiError } from '@/lib/api';
 
 /** Безопасный адрес возврата: только внутренние пути. */
@@ -98,7 +98,6 @@ export function AuthScreen() {
 
         <div className="mt-6 grid gap-3">
           <GoogleButton onCredential={(c) => run(() => auth.loginGoogle(c))} />
-          <TelegramButton onAuth={(u) => run(() => auth.loginTelegram(u))} />
         </div>
 
         <div className="my-6 flex items-center gap-3 text-sm text-muted">

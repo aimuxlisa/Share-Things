@@ -2,11 +2,9 @@
 
 import { useTheme } from 'next-themes';
 import Script from 'next/script';
-import { useEffect, useId, useRef, useState } from 'react';
-import type { TelegramWidgetUser } from './types';
+import { useEffect, useRef, useState } from 'react';
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-const TELEGRAM_BOT = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME;
 
 type GoogleId = {
   initialize: (o: {
@@ -74,43 +72,4 @@ export function GoogleButton({ onCredential }: { onCredential: (credential: stri
       <div ref={ref} className="flex min-h-11 w-full justify-center [color-scheme:light]" />
     </>
   );
-}
-
-/**
- * Telegram Login Widget. Работает только на домене, указанном боту в @BotFather → /setdomain;
- * на http://localhost виджет не открывается — используйте туннель (см. docs/setup-keys.md).
- */
-export function TelegramButton({ onAuth }: { onAuth: (user: TelegramWidgetUser) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const callbackName = `onTelegramAuth_${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  const cb = useRef(onAuth);
-  useEffect(() => {
-    cb.current = onAuth;
-  }, [onAuth]);
-
-  useEffect(() => {
-    if (!TELEGRAM_BOT || !ref.current) return;
-    const w = window as unknown as Record<string, unknown>;
-    w[callbackName] = (user: TelegramWidgetUser) => cb.current(user);
-    const s = document.createElement('script');
-    s.src = 'https://telegram.org/js/telegram-widget.js?22';
-    s.async = true;
-    s.dataset.telegramLogin = TELEGRAM_BOT;
-    s.dataset.size = 'large';
-    s.dataset.radius = '999';
-    s.dataset.requestAccess = 'write';
-    s.dataset.onauth = `${callbackName}(user)`;
-    const box = ref.current;
-    box.innerHTML = '';
-    box.append(s);
-    return () => {
-      delete w[callbackName];
-      box.innerHTML = '';
-    };
-  }, [callbackName]);
-
-  if (!TELEGRAM_BOT) {
-    return <NotConfigured name="Telegram" envVar="NEXT_PUBLIC_TELEGRAM_BOT_USERNAME" />;
-  }
-  return <div ref={ref} className="flex min-h-11 w-full justify-center" />;
 }

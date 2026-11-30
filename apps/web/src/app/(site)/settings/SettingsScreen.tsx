@@ -14,7 +14,7 @@ import { Switch } from '@/components/ui/Toggles';
 import { Input, Textarea } from '@/components/ui/Input';
 import { toast } from '@/components/ui/Toaster';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { GoogleButton, TelegramButton } from '@/features/auth/ProviderButtons';
+import { GoogleButton } from '@/features/auth/ProviderButtons';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import type { Me } from '@/features/auth/types';
 import { api, ApiError } from '@/lib/api';
@@ -285,19 +285,11 @@ function LoginMethodsSection({ user }: { user: Me }) {
               )
             ) : (
               <div className="w-full sm:w-64">
-                <TelegramButton
-                  onAuth={(data) =>
-                    act(
-                      () => api<Me>('/auth/link/telegram', { method: 'POST', body: data }),
-                      'Telegram подключён',
-                    )
-                  }
-                />
-                {/* Запасной путь без виджета: бот сам привяжет чат (TASKS 13.2). */}
+                {/* Виджет входа Telegram убран: чат привязывает бот (TASKS 13.2). */}
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="mt-2 w-full"
+                  className="w-full"
                   onClick={() =>
                     api<{ url: string }>('/telegram/link', { method: 'POST' })
                       .then(({ url }) => window.open(url, '_blank', 'noopener'))
