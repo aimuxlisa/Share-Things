@@ -35,6 +35,7 @@ export default function LocationMap({
 }) {
   return (
     <MapContainer
+      attributionControl={false}
       center={point ?? DEFAULT_CENTER}
       zoom={point ? 15 : 12}
       scrollWheelZoom

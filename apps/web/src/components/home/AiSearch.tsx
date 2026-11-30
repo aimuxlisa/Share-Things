@@ -15,7 +15,7 @@ export function AiSearch({ className }: { className?: string }) {
         <input
           name="q"
           type="search"
-          placeholder="Палатка на выходные"
+          placeholder="Что ищете?"
           className="w-0 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
         />
         <Button type="submit" size="sm">

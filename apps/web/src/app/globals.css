@@ -170,6 +170,12 @@
 .tma [data-site-footer] {
   display: none;
 }
+/* Подвал скрыт — его отступ под нижнее меню переносим на main, иначе кнопки уходят под меню. */
+@media (width < 48rem) {
+  .tma #main {
+    padding-bottom: 7rem;
+  }
+}
 
 /* Облегчённый режим на слабых устройствах (TASKS 12.6). */
 .lite *,
@@ -195,7 +201,7 @@
     overflow: hidden;
   }
   .marquee-track {
-    animation: marquee 40s linear infinite;
+    animation: marquee 70s linear infinite;
   }
   .marquee:hover .marquee-track,
   .marquee:focus-within .marquee-track {
@@ -204,6 +210,10 @@
 }
 .lite .marquee {
   overflow-x: auto;
+}
+/* В lite длительность анимаций 0.01ms — бегущая строка крутилась бы бешено; останавливаем её. */
+.lite .marquee-track {
+  animation: none !important;
 }
 
 /* Микро-анимации (TASKS 18.6). */

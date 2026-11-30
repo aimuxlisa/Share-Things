@@ -20,6 +20,14 @@ export function reviewsRouter({ prisma, env }: { prisma: PrismaClient; env: Env 
 /** Свежие публичные отзывы с оценкой 4–5 для главной (TASKS 18.1). */
 export function recentReviewsRouter({ prisma }: { prisma: PrismaClient }) {
   const r = Router();
+  /** Число закрытых сделок для главной — вместо выдуманной цифры экономии. */
+  r.get('/stats/deals', async (_req, res) => {
+    const deals = await prisma.booking.count({
+      where: { status: { in: ['returned', 'completed'] } },
+    });
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json({ data: { deals } });
+  });
   r.get('/reviews/recent', async (_req, res) => {
     const rows = await prisma.review.findMany({
       where: {

@@ -16,11 +16,11 @@ const CATEGORIES: { slug: string; label: string; Icon: LucideIcon }[] = [
 export function HeroBento({
   nearbyCount,
   radiusKm,
-  savedLabel,
+  deals,
 }: {
   nearbyCount: number;
   radiusKm: number;
-  savedLabel: string;
+  deals: number;
 }) {
   return (
     <BentoGrid className="lg:auto-rows-[150px]">
@@ -48,9 +48,11 @@ export function HeroBento({
       </BentoCell>
 
       <BentoCell tone="inverse" className="flex flex-col justify-between gap-2">
-        <p className="text-sm opacity-75">Сэкономили пользователи</p>
-        <p className="font-mono text-3xl leading-none font-semibold">{savedLabel}</p>
-        <p className="text-sm opacity-75">вместо покупки</p>
+        <p className="text-sm opacity-75">Сделок через ShareThings</p>
+        <p className="font-mono text-5xl leading-none font-semibold tracking-tight">
+          {deals.toLocaleString('ru-RU')}
+        </p>
+        <p className="text-sm opacity-75">вещи вернулись владельцам</p>
       </BentoCell>
 
       {CATEGORIES.map(({ slug, label, Icon }) => (

@@ -204,6 +204,29 @@ export class Payments {
   }
 
   /**
+   * Cron: подписки, оплаченные без возврата на сайт (закрыли вкладку), — вебхука нет,
+   * поэтому сами перезапрашиваем статус платежей старше 2 минут и моложе 2 суток.
+   */
+  async syncPendingSubscriptions(now = new Date()) {
+    const rows = await this.prisma.payment.findMany({
+      where: {
+        kind: 'subscription',
+        status: 'pending',
+        providerPaymentId: { not: null },
+        createdAt: {
+          lte: new Date(now.getTime() - 120_000),
+          gte: new Date(now.getTime() - 2 * 86_400_000),
+        },
+      },
+      select: { providerPaymentId: true },
+      take: 50,
+    });
+    for (const r of rows) {
+      if (r.providerPaymentId) await this.sync(r.providerPaymentId).catch(() => undefined);
+    }
+  }
+
+  /**
    * Cron (TASKS 16.6): истёкшие подписки продлеваются по сохранённой карте,
    * отменённые и без карты — истекают. Пока списание в обработке, повторно не списываем.
    */

@@ -41,7 +41,7 @@ export default function PrototypesPage() {
         name="Бенто-дашборд"
         note="Выбран. Поиск, цифры и категории в одной сетке."
       >
-        <HeroBento nearbyCount={128} radiusKm={3} savedLabel="2,4 млрд сум" />
+        <HeroBento nearbyCount={128} radiusKm={3} deals={312} />
       </Variant>
       <Variant
         code="Hero C"

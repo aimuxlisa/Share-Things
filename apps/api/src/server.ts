@@ -45,6 +45,7 @@ const expiry = setInterval(() => {
     .then((n) => n && log.info(`Завершено сделок: ${n}`))
     .then(() => sendReminders(prisma))
     .then(() => publishStale(prisma))
+    .then(() => payments.syncPendingSubscriptions())
     .catch((e) => log.error(e));
 }, 60_000);
 

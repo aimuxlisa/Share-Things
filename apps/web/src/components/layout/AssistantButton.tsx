@@ -58,7 +58,7 @@ export function AssistantButton() {
         <button
           type="button"
           aria-label="Задать вопрос помощнику"
-          className="fixed right-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 grid size-12 place-items-center rounded-full bg-accent text-on-accent shadow-lg transition-transform active:scale-95 md:bottom-6 [.tma_&]:bottom-[calc(1.25rem+var(--tg-bottom,0px))]"
+          className="fixed right-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 grid size-12 place-items-center rounded-full bg-accent text-on-accent shadow-lg transition-transform active:scale-95 md:bottom-6"
         >
           <MessageCircleQuestion size={22} aria-hidden />
         </button>

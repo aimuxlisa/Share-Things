@@ -25,12 +25,13 @@ type RecentReview = {
 };
 
 export default async function Home() {
-  const [nearby, categories, reviews] = await Promise.all([
+  const [nearby, categories, reviews, stats] = await Promise.all([
     serverGet<SearchPage>(
       `/items?lat=${CENTER.lat}&lng=${CENTER.lng}&radiusKm=${RADIUS_KM}&sort=distance&limit=4`,
     ),
     serverGet<MarqueeCategory[]>('/categories'),
     serverGet<RecentReview[]>('/reviews/recent'),
+    serverGet<{ deals: number }>('/stats/deals'),
   ]);
   const items = nearby?.items ?? [];
 
@@ -40,7 +41,7 @@ export default async function Home() {
         <HeroBento
           nearbyCount={nearby?.total ?? 0}
           radiusKm={RADIUS_KM}
-          savedLabel="2,4 млрд сум"
+          deals={stats?.deals ?? 0}
         />
         <CategoryMarquee categories={categories ?? []} />
       </div>

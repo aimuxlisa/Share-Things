@@ -86,7 +86,13 @@ export default function CatalogMap({
   );
 
   return (
-    <MapContainer center={CENTER} zoom={12} scrollWheelZoom className="location-map h-full w-full">
+    <MapContainer
+      attributionControl={false}
+      center={CENTER}
+      zoom={12}
+      scrollWheelZoom
+      className="location-map h-full w-full"
+    >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"

@@ -59,7 +59,7 @@ export function SiteFooter() {
         ))}
       </div>
       <p className="mx-auto mt-10 max-w-7xl px-5 text-sm text-muted sm:px-8">
-        © {new Date().getFullYear()} ShareThings · дипломный проект
+        © {new Date().getFullYear()} ShareThings · дипломный проект · карты © OpenStreetMap
       </p>
     </footer>
   );

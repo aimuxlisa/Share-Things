@@ -7,6 +7,7 @@ import { Circle, MapContainer, TileLayer } from 'react-leaflet';
 export default function AreaMap({ lat, lng }: { lat: number; lng: number }) {
   return (
     <MapContainer
+      attributionControl={false}
       center={[lat, lng]}
       zoom={14}
       scrollWheelZoom={false}

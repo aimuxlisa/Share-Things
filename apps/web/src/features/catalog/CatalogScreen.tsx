@@ -257,11 +257,11 @@ export function CatalogScreen() {
               name="q"
               type="search"
               defaultValue={filters.q}
-              placeholder="Например: палатка на выходные до 100 000 сум"
+              placeholder="Что ищете? Например, палатка"
               className="h-12 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-[15px] placeholder:text-muted focus-visible:border-accent"
             />
           </label>
-          <Button type="submit" size="lg" disabled={parsing}>
+          <Button type="submit" size="lg" className="h-12 shrink-0" disabled={parsing}>
             {parsing ? 'Разбираю…' : 'Найти'}
           </Button>
         </form>
@@ -293,9 +293,9 @@ export function CatalogScreen() {
             </DialogClose>
           </Sheet>
           {chips}
-          <div className="ml-auto flex items-center gap-2">
+          <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
             <Select
-              className="h-9 w-auto rounded-full py-0 text-sm"
+              className="h-9 w-auto min-w-0 flex-1 truncate rounded-full py-0 text-sm whitespace-nowrap sm:flex-none"
               aria-label="Сортировка"
               value={filters.sort}
               onValueChange={(v) => update({ sort: v as CatalogFilters['sort'] })}
@@ -306,7 +306,7 @@ export function CatalogScreen() {
             <div
               role="radiogroup"
               aria-label="Вид"
-              className="inline-flex rounded-full border border-line bg-surface p-1"
+              className="inline-flex shrink-0 rounded-full border border-line bg-surface p-1"
             >
               {(
                 [
