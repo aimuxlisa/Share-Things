@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { Preloader } from '@/components/motion/Preloader';
 import { PageTransitions } from '@/components/motion/PageTransitions';
-import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { AssistantButton } from '@/components/layout/AssistantButton';
 import { MobileTabBar } from '@/components/layout/MobileTabBar';
 import { SiteFooter } from '@/components/layout/SiteFooter';
@@ -26,7 +25,6 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <SiteFooter />
       <AssistantButton />
       <MobileTabBar />
-      <SmoothScroll />
       <PageTransitions />
     </>
   );

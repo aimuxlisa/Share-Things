@@ -23,13 +23,13 @@ export function Reveal({
   useGSAP(
     () => {
       if (!motion || !ref.current) return;
+      // Только лёгкий сдвиг без прозрачности: если триггер не сработает, блок всё равно виден.
       gsap.from(ref.current.children, {
-        y: 60,
-        opacity: 0,
-        duration: 0.9,
+        y: 24,
+        duration: 0.6,
         ease: 'power3.out',
-        stagger: 0.08,
-        scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true },
+        stagger: 0.06,
+        scrollTrigger: { trigger: ref.current, start: 'top 95%', once: true },
       });
     },
     { scope: ref, dependencies: [motion] },
