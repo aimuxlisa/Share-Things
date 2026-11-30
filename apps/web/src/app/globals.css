@@ -283,3 +283,14 @@
     clip-path: inset(0 0 0 0 round 0);
   }
 }
+
+/* Страховка прелоадера: если JS не отработал, через 4 с он исчезает сам. */
+@keyframes preloader-bail {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+.preloader {
+  animation: preloader-bail 0.3s 4s forwards;
+}

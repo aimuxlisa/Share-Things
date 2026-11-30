@@ -35,7 +35,7 @@ export function FooterWordmark() {
     <p
       ref={ref}
       aria-hidden
-      className="mt-10 flex justify-center overflow-hidden px-2 font-display text-[13.5vw] leading-[0.8] font-black tracking-[-0.04em] select-none"
+      className="mt-10 flex justify-center overflow-hidden px-2 font-display text-[11.5vw] leading-[0.8] font-black tracking-[-0.04em] select-none"
     >
       {WORD.split('').map((ch, i) => (
         <span key={i} className={`fw-letter inline-block ${i >= 5 ? 'text-accent-text' : ''}`}>
