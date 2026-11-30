@@ -5,7 +5,7 @@ import { ItemCard, type ItemCardData } from '@/components/composite/ItemCard';
 import { CategoryMarquee, type MarqueeCategory } from '@/components/home/CategoryMarquee';
 import { HeroBento } from '@/components/home/HeroBento';
 import { ProtectionScroll } from '@/components/home/ProtectionScroll';
-import { Manifesto } from '@/components/motion/Manifesto';
+import { PhotoCloud } from '@/components/motion/PhotoCloud';
 import { Reveal, SectionTitle } from '@/components/motion/Reveal';
 import { VelocityMarquee } from '@/components/motion/VelocityMarquee';
 import { Button } from '@/components/ui/Button';
@@ -28,13 +28,14 @@ type RecentReview = {
 };
 
 export default async function Home() {
-  const [nearby, categories, reviews, stats] = await Promise.all([
+  const [nearby, categories, reviews, stats, cloud] = await Promise.all([
     serverGet<SearchPage>(
       `/items?lat=${CENTER.lat}&lng=${CENTER.lng}&radiusKm=${RADIUS_KM}&sort=distance&limit=4`,
     ),
     serverGet<MarqueeCategory[]>('/categories'),
     serverGet<RecentReview[]>('/reviews/recent'),
     serverGet<{ deals: number }>('/stats/deals'),
+    serverGet<SearchPage>('/items?limit=16'),
   ]);
   const items = nearby?.items ?? [];
 
@@ -49,9 +50,10 @@ export default async function Home() {
         <CategoryMarquee categories={categories ?? []} />
       </div>
 
-      <Manifesto
-        text="Дрелью пользуются пятнадцать минут за всю жизнь. Зачем покупать то, что уже лежит у соседа? Бери на день, плати меньше, возвращай."
-        accent={['соседа', 'возвращай']}
+      <PhotoCloud
+        photos={(cloud?.items ?? []).flatMap((i) =>
+          i.photoUrl ? [{ id: i.id, title: i.title, photoUrl: i.photoUrl }] : [],
+        )}
       />
 
       <section aria-labelledby="nearby" className="grid grid-cols-[minmax(0,1fr)] gap-6">
