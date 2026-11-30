@@ -242,7 +242,7 @@ export function CatalogScreen() {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 py-8">
-      <header className="grid gap-4">
+      <header className="grid grid-cols-[minmax(0,1fr)] gap-4">
         <h1 className="font-display text-4xl font-extrabold tracking-tight">Каталог</h1>
         <form onSubmit={onSearch} role="search" className="flex gap-2">
           <label className="relative min-w-0 flex-1">
@@ -325,7 +325,8 @@ export function CatalogScreen() {
                     filters.view === v ? 'bg-text text-bg' : 'text-muted hover:text-text',
                   )}
                 >
-                  <Icon size={15} aria-hidden /> {label}
+                  <Icon size={15} aria-hidden />
+                  <span className="sr-only sm:not-sr-only">{label}</span>
                 </button>
               ))}
             </div>
