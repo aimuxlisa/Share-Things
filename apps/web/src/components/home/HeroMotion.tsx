@@ -10,7 +10,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
  * Режиссура Hero: слова заголовка поднимаются, плашка «а не» впрыгивает с поворотом,
- * плитки бенто собираются каскадом, иконки категорий докручиваются.
+ * плитки бенто собираются каскадом.
  * При прокрутке заголовок уезжает медленнее страницы (параллакс), на мыши плитки слегка наклоняются.
  */
 export function HeroMotion({ children }: { children: ReactNode }) {
@@ -29,13 +29,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         stagger: { each: 0.07, from: 'start' },
       })
         .from('.hero-word', { yPercent: 115, duration: 1, stagger: 0.12 }, 0.15)
-        .from('.hero-plate', { scale: 0, rotate: -25, duration: 0.9, ease: 'back.out(2.2)' }, 0.45)
-        .fromTo(
-          '.hero-icon',
-          { rotation: -180, scale: 0 },
-          { rotation: 0, scale: 1, duration: 0.8, stagger: 0.08, clearProps: 'transform' },
-          0.5,
-        );
+        .from('.hero-plate', { scale: 0, rotate: -25, duration: 0.9, ease: 'back.out(2.2)' }, 0.45);
 
       gsap.to('.hero-title', {
         yPercent: -25,

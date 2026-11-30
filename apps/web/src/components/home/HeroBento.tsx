@@ -65,7 +65,7 @@ export function HeroBento({
               data-cursor="Открыть"
               className="group flex h-full flex-row-reverse items-center justify-between gap-3 p-5 transition-colors hover:bg-surface-2 lg:flex-col lg:items-start"
             >
-              <span className="hero-icon grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-text transition-transform duration-200 group-hover:-rotate-12">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-text transition-transform duration-200 group-hover:-rotate-12">
                 <Icon size={22} aria-hidden />
               </span>
               <span className="min-w-0 font-display text-lg leading-tight font-bold">{label}</span>
