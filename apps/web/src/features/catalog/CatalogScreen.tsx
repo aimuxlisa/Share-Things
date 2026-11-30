@@ -257,7 +257,7 @@ export function CatalogScreen() {
               name="q"
               type="search"
               defaultValue={filters.q}
-              placeholder="Что ищете? Например, палатка"
+              placeholder="Что ищете?"
               className="h-12 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-[15px] placeholder:text-muted focus-visible:border-accent"
             />
           </label>
