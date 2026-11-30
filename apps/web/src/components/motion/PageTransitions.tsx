@@ -38,14 +38,23 @@ export function PageTransitions() {
 
       const root = document.documentElement;
       root.classList.add('vt-nav');
+      const href = url.pathname + url.search + url.hash;
+      let pushed = false;
+      const go = () => {
+        if (pushed) return;
+        pushed = true;
+        router.push(href);
+      };
       const t = document.startViewTransition(
         () =>
           new Promise<void>((resolve) => {
             done.current = resolve;
-            router.push(url.pathname + url.search + url.hash);
+            go();
             setTimeout(resolve, 3000);
           }),
       );
+      // Вкладка в фоне не рисует кадры — колбэк перехода может не вызваться; навигация важнее.
+      setTimeout(go, 500);
       t.finished.finally(() => {
         root.classList.remove('vt-nav');
         if (photo) photo.style.viewTransitionName = '';
