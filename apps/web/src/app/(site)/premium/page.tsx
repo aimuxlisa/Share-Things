@@ -1,6 +1,13 @@
 'use client';
 
-import { formatMoney, PREMIUM_PLANS, type PremiumPlanId } from '@sharethings/shared';
+import {
+  AI_DAILY_LIMIT,
+  COMMISSION_PERCENT,
+  formatMoney,
+  ITEM_LIMIT,
+  PREMIUM_PLANS,
+  type PremiumPlanId,
+} from '@sharethings/shared';
 import { Check, Crown, Minus } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
@@ -20,9 +27,6 @@ type Sub = {
     canceledAt: string | null;
   } | null;
 };
-
-type Limits = { items: number; commission: number; ai: number };
-type Plans = { limits: { free: Limits; premium: Limits } };
 
 const FAQ = [
   [
@@ -53,15 +57,8 @@ function Premium() {
   const { status } = useAuth();
   const router = useRouter();
   const sp = useSearchParams();
-  const [plans, setPlans] = useState<Plans | null>(null);
   const [sub, setSub] = useState<Sub | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-
-  useEffect(() => {
-    api<Plans>('/plans')
-      .then(setPlans)
-      .catch(() => toast.error('Не удалось загрузить тарифы'));
-  }, []);
 
   // После возврата со страницы оплаты сначала сверяем платёж с провайдером.
   const paid = sp.get('paid') === '1';
@@ -111,12 +108,12 @@ function Premium() {
       toast.success(action === 'cancel' ? 'Продление отключено' : 'Продление включено');
     });
 
-  if (!plans) return <Skeleton className="my-10 h-96 w-full" />;
-  const { free, premium } = plans.limits;
+  // Лимиты — те же константы из shared, что отдаёт GET /plans: таблица видна сразу,
+  // даже пока бесплатный API на Render просыпается.
   const rows: [string, string | boolean, string | boolean][] = [
-    ['Объявлений', String(free.items), String(premium.items)],
-    ['Комиссия с аренды', `${free.commission} %`, `${premium.commission} %`],
-    ['ИИ-запросов в сутки', String(free.ai), String(premium.ai)],
+    ['Объявлений', String(ITEM_LIMIT.free), String(ITEM_LIMIT.premium)],
+    ['Комиссия с аренды', `${COMMISSION_PERCENT.free} %`, `${COMMISSION_PERCENT.premium} %`],
+    ['ИИ-запросов в сутки', String(AI_DAILY_LIMIT.free), String(AI_DAILY_LIMIT.premium)],
     ['Поднятие в поиске', false, 'раз в неделю'],
     ['Воронка по вещам', false, true],
     ['Бейдж в профиле', false, true],
